@@ -273,3 +273,11 @@ body.is-sheet .home-indicator::before { opacity: 0; }
 }
 @media (prefers-reduced-transparency: reduce) { .glass, .is-scrolled .toolbar, .is-scrolled .root-toolbar { -webkit-backdrop-filter: none; backdrop-filter: none; background: #f5f5f6; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* The standalone demo has a portfolio mount around the native app replica. */
+.demo-mast { display: none; }
+.standalone { background: #f6f4ec; }
+.standalone body { max-width: 480px; margin-inline: auto; border-inline: 1px solid #cbcabe; }
+.standalone .demo-mast { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #21231f; background: #f6f4ec; color: #21231f; }
+.demo-mast a { color: inherit; font: italic 1.2rem Georgia, serif; text-underline-offset: .2em; }
+.demo-mast span { color: #a2341c; font: .78rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .04em; }

@@ -171,7 +171,7 @@ function renderStep() {
   image.alt = step.alt;
   footerPosition.textContent = `${activeStep + 1} of ${project.steps.length}`;
   back.disabled = activeStep === 0;
-  next.innerHTML = finalStep ? "Close" : "Next step <span aria-hidden=\"true\">→</span>";
+  next.textContent = finalStep ? "Close" : "Next step";
 
   dots.replaceChildren(...project.steps.map((item, index) => {
     const dot = document.createElement("button");
@@ -204,8 +204,13 @@ function closeWalkthrough() {
   document.body.classList.remove("dialog-open");
 }
 
-document.querySelectorAll("[data-open-project]").forEach((button) => {
-  button.addEventListener("click", () => openProject(button.dataset.openProject));
+document.querySelectorAll("[data-open-project]").forEach((link) => {
+  link.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (typeof dialog.showModal !== "function") return;
+    event.preventDefault();
+    openProject(link.dataset.openProject);
+  });
 });
 
 back.addEventListener("click", () => {

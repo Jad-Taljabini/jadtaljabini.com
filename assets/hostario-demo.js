@@ -17,7 +17,7 @@
           <p class="hd-hint" aria-live="polite">Start with “New check-in” on the phone. It’s yours to explore.</p>
           <div class="hd-links"><button class="hd-reset">↺ Start again</button><a href="https://apps.apple.com/it/app/hostario/id6753862247" target="_blank" rel="noreferrer">Get the iOS app ↗</a></div>
         </section>
-        <div class="hd-stage"><div class="hd-phone"><iframe title="Hostario interactive app demo, in English" data-src="assets/hostario-demo/index.html?v=english-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div></div>
+        <div class="hd-stage"><div class="hd-phone"><iframe title="Hostario interactive app demo, in English" data-src="assets/hostario-demo/index.html?v=drawer-2" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div></div>
       </div>
       <p class="hd-disclosure">Demo with sample data · Scanning and submissions are simulated.</p>
     </div>`;

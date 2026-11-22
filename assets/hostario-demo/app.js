@@ -1,6 +1,7 @@
 (() => {
   // Only public listing photos and invented demo records are used here.
   // No private details or statistics from the reference screenshots are copied.
+  document.documentElement.classList.toggle('standalone', window.parent === window);
   const app = document.querySelector('#app');
   const baseProperties = [
     { name: 'La Boutique Residence', image: '../hospitality/boutique.jpg', city: 'Gallarate, VA' },

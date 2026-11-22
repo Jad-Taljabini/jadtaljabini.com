@@ -10,430 +10,22 @@
     <title>Hostario - Termini e Condizioni</title>
     <link rel="canonical" href="https://jadtaljabini.com/apps/hostario/terms">
     <meta name="description" content="Termini e Condizioni e Disclaimer dell'applicazione Hostario per la gestione di strutture ricettive">
-    <link rel="stylesheet" href="../../assets/vendor/fonts/fonts.css">
+    <link rel="stylesheet" href="../../assets/vendor/fonts/geist.css">
     <link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
-    <style>
-        :root {
-            /* Light Theme Colors */
-            --primary-color: #2563eb;
-            --primary-light: #93c5fd;
-            --primary-dark: #1d4ed8;
-            --secondary-color: #3b82f6;
-            --accent-color: #0ea5e9;
-            --accent-secondary: #0284c7;
-            
-            /* Text Colors */
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-tertiary: #64748b;
-            --text-muted: #94a3b8;
-            
-            /* Background Colors */
-            --bg-primary: #ffffff;
-            --bg-secondary: #f8fafc;
-            --bg-tertiary: #f1f5f9;
-            --bg-glass: rgba(255, 255, 255, 0.8);
-            --bg-glass-strong: rgba(255, 255, 255, 0.95);
-            
-            /* Dark Theme Colors */
-            --dark-bg-primary: #0f172a;
-            --dark-bg-secondary: #1e293b;
-            --dark-bg-tertiary: #334155;
-            --dark-text-primary: #f8fafc;
-            --dark-text-secondary: #cbd5e1;
-            --dark-text-tertiary: #94a3b8;
-            --dark-bg-glass: rgba(15, 23, 42, 0.8);
-            --dark-bg-glass-strong: rgba(15, 23, 42, 0.95);
-            
-            /* Effects */
-            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            --shadow-glow: 0 0 40px rgba(37, 99, 235, 0.3);
-            
-            /* Gradients */
-            --gradient-primary: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-            --gradient-secondary: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-            --gradient-accent: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-            --gradient-text: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #0ea5e9 100%);
-            
-            /* Layout */
-            --border-radius: 16px;
-            --border-radius-lg: 24px;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-
-        [data-theme="dark"] {
-            --text-primary: var(--dark-text-primary);
-            --text-secondary: var(--dark-text-secondary);
-            --text-tertiary: var(--dark-text-tertiary);
-            --bg-primary: var(--dark-bg-primary);
-            --bg-secondary: var(--dark-bg-secondary);
-            --bg-tertiary: var(--dark-bg-tertiary);
-            --bg-glass: var(--dark-bg-glass);
-            --bg-glass-strong: var(--dark-bg-glass-strong);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.7;
-            color: var(--text-primary);
-            background: var(--bg-secondary);
-            transition: var(--transition);
-            overflow-x: hidden;
-        }
-
-        /* Navigation */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            padding: 1rem 0;
-            background: var(--bg-glass-strong);
-            backdrop-filter: blur(20px) saturate(180%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            background: var(--gradient-text);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-decoration: none;
-        }
-
-        .nav-actions {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: var(--transition);
-            border: none;
-            cursor: pointer;
-            font-size: 0.95rem;
-        }
-
-        .btn-secondary {
-            background: var(--bg-glass);
-            color: var(--primary-color);
-            border: 2px solid var(--primary-color);
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-secondary:hover {
-            background: var(--primary-color);
-            color: white;
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .theme-toggle {
-            background: none;
-            border: none;
-            color: var(--text-secondary);
-            font-size: 1.2rem;
-            cursor: pointer;
-            padding: 0.5rem;
-            border-radius: 8px;
-            transition: var(--transition);
-        }
-
-        .theme-toggle:hover {
-            color: var(--primary-color);
-            background: rgba(37, 99, 235, 0.1);
-        }
-
-        /* Main Content */
-        .main-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 120px 2rem 4rem;
-        }
-
-        .page-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .page-title {
-            font-size: 3rem;
-            font-weight: 900;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-            background: var(--gradient-text);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .page-subtitle {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            max-width: 800px;
-            margin: 0 auto 2rem;
-        }
-
-        .page-links {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .legal-section {
-            background: var(--bg-glass);
-            backdrop-filter: blur(20px);
-            padding: 3rem;
-            border-radius: var(--border-radius-lg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            margin-bottom: 3rem;
-            box-shadow: var(--shadow-xl);
-            transition: var(--transition);
-        }
-
-        .legal-section:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-2xl);
-        }
-
-        .section-title {
-            color: var(--primary-color);
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            text-align: center;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .subsection {
-            margin-bottom: 3rem;
-        }
-
-        .subsection h4 {
-            color: var(--text-primary);
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .subsection h5 {
-            color: var(--primary-color);
-            font-size: 1.1rem;
-            margin: 1.5rem 0 0.5rem;
-            font-weight: 600;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .subsection p {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            margin-bottom: 1rem;
-        }
-
-        .subsection ul {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            margin-left: 2rem;
-            list-style: disc;
-            margin-bottom: 1rem;
-        }
-
-        .subsection ul.checklist {
-            list-style: none;
-            margin-left: 0;
-        }
-
-        .subsection ul.checklist li::before {
-            content: '✓ ';
-            color: var(--primary-color);
-            font-weight: bold;
-            margin-right: 0.5rem;
-        }
-
-        .highlight-box {
-            background: rgba(37, 99, 235, 0.1);
-            padding: 1rem;
-            border-radius: 8px;
-            font-weight: 600;
-            margin-top: 1rem;
-        }
-
-        .warning-section {
-            background: linear-gradient(135deg, rgba(255, 59, 48, 0.1), rgba(255, 149, 0, 0.1));
-            border: 2px solid rgba(255, 59, 48, 0.3);
-        }
-
-        .terms-section {
-            background: linear-gradient(135deg, rgba(255, 59, 48, 0.05), rgba(255, 149, 0, 0.05));
-        }
-
-        .final-declaration {
-            background: rgba(255, 59, 48, 0.2);
-            padding: 2rem;
-            border-radius: 12px;
-            border: 3px solid #ff3b30;
-            margin-top: 2rem;
-        }
-
-        .final-declaration h4 {
-            color: #ff3b30;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-            text-align: center;
-        }
-
-        .final-declaration p {
-            color: var(--text-primary);
-            line-height: 1.8;
-            font-weight: 600;
-            text-align: center;
-        }
-
-        .footer-info {
-            text-align: center;
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(37, 99, 235, 0.1);
-        }
-
-        .footer-info p {
-            color: var(--text-secondary);
-            line-height: 1.8;
-        }
-
-        .footer-info a {
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-
-        .footer-info a:hover {
-            text-decoration: underline;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .page-title {
-                font-size: 2rem;
-            }
-
-            .page-subtitle {
-                font-size: 1rem;
-            }
-
-            .legal-section {
-                padding: 2rem 1.5rem;
-            }
-
-            .section-title {
-                font-size: 1.5rem;
-            }
-
-            .subsection h4 {
-                font-size: 1.1rem;
-            }
-
-            .main-content {
-                padding: 100px 1rem 2rem;
-            }
-
-            .nav-container {
-                padding: 0 1rem;
-            }
-        }
-
-        /* Table of Contents */
-        .toc {
-            background: var(--bg-glass);
-            backdrop-filter: blur(20px);
-            padding: 2rem;
-            border-radius: var(--border-radius);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            margin-bottom: 3rem;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .toc h3 {
-            color: var(--text-primary);
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-
-        .toc ul {
-            list-style: none;
-            margin-left: 0;
-        }
-
-        .toc li {
-            margin-bottom: 0.5rem;
-        }
-
-        .toc a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: var(--transition);
-            display: block;
-            padding: 0.5rem;
-            border-radius: 8px;
-        }
-
-        .toc a:hover {
-            color: var(--primary-color);
-            background: rgba(37, 99, 235, 0.1);
-            transform: translateX(5px);
-        }
-    </style>
-    <link rel="stylesheet" href="/assets/legal.css">
+  <link rel="stylesheet" href="/assets/object-drawer.css?v=drawer-2">
+  <link rel="stylesheet" href="/assets/legal.css?v=drawer-2">
 </head>
-<body>
+<body class="policy-page app-policy">
     <!-- Navigation -->
     <nav class="navbar">
-        <div class="nav-container">
-            <a href="/" class="logo">Jad Taljabini</a>
+        <div class="masthead wrap policy-mast">
+            <a href="/" class="identity"><span class="drawer-mark" aria-hidden="true"><i></i><i></i><i></i></span>Jad Taljabini</a>
             <div class="nav-actions">
                 <a href="/" class="btn btn-secondary">
                     <i class="fas fa-arrow-left"></i>
                     Torna al Sito
                 </a>
-                <button class="theme-toggle" id="themeToggle">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Tema scuro" title="Tema scuro" aria-pressed="false">
                     <i class="fas fa-moon"></i>
                 </button>
             </div>
@@ -441,10 +33,11 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="main-content">
+    <main class="policy-main wrap">
         <!-- Page Header -->
-        <div class="page-header">
-            <h1 class="page-title">Hostario - Termini e Condizioni</h1>
+        <div class="policy-cover app-cover">
+            <div class="cover-copy">
+            <h1 class="page-title">Hostario - <em>Termini e Condizioni</em></h1>
             <p class="page-subtitle">
                 Termini e Condizioni e Disclaimer dell'applicazione
             </p>
@@ -454,6 +47,8 @@
                     Privacy Policy
                 </a>
             </div>
+            </div>
+            <figure class="policy-print" aria-hidden="true"><img src="/assets/objects/room-key.jpg" width="1280" height="960" alt=""></figure>
         </div>
 
         <!-- Table of Contents -->
@@ -511,7 +106,7 @@
 
         <!-- Disclaimer e Limitazioni -->
         <div id="disclaimer" class="legal-section warning-section">
-            <h3 class="section-title" style="color: #ff3b30;">⚠️ DISCLAIMER E LIMITAZIONI DI RESPONSABILITÀ</h3>
+            <h3 class="section-title">⚠️ DISCLAIMER E LIMITAZIONI DI RESPONSABILITÀ</h3>
             
             <div class="subsection">
                 <h4>1. NESSUNA RESPONSABILITÀ PER SERVIZI ESTERNI</h4>
@@ -646,47 +241,8 @@
     </main>
 
     <!-- Scripts -->
-    <script>
-        // Theme Toggle
-        const themeToggle = document.getElementById('themeToggle');
-        const body = document.body;
-
-        themeToggle.addEventListener('click', () => {
-            if (body.getAttribute('data-theme') === 'dark') {
-                body.removeAttribute('data-theme');
-                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-                try { localStorage.setItem('theme', 'light'); } catch { /* The theme still works when storage is blocked. */ }
-            } else {
-                body.setAttribute('data-theme', 'dark');
-                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-                try { localStorage.setItem('theme', 'dark'); } catch { /* The theme still works when storage is blocked. */ }
-            }
-        });
-
-        // Load saved theme
-        let savedTheme = null;
-        try { savedTheme = localStorage.getItem('theme'); } catch { /* Use the default theme when storage is blocked. */ }
-        if (savedTheme === 'dark') {
-            body.setAttribute('data-theme', 'dark');
-            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-        }
-
-        // Smooth scrolling for TOC links
-        document.querySelectorAll('.toc a').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    targetElement.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
-<footer class="website-legal-links" aria-label="Informazioni sul sito"><a href="../../privacy.html">Website privacy &amp; cookies</a> · <a href="../../terms.html">Website terms</a></footer>
+    <script src="/assets/legal.js?v=drawer-2" defer></script>
+<footer class="policy-footer wrap" aria-label="Informazioni sul sito"><a href="../../privacy.html">Website privacy &amp; cookies</a> · <a href="../../terms.html">Website terms</a></footer>
 </body>
 </html>
 
