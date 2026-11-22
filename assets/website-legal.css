@@ -1,6 +1,5 @@
-.policy-cover .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--soft); font: .8rem/1.5 var(--mono); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 1.2rem; }
-.policy-cover .eyebrow::before { content: ""; flex: none; width: 26px; height: 3px; background: var(--red); }
-.policy-cover h1 + p:has(time) { font: .82rem/1.5 var(--mono); color: var(--soft); margin-top: 1rem; }
+.policy-detail { margin-top: 1rem; color: var(--soft); }
+.policy-detail + p { margin-top: .25rem; font: .82rem/1.5 var(--mono); color: var(--soft); }
 .reading-column h2 { padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink); font: 400 clamp(1.6rem, 3vw, 2.45rem)/1.15 var(--serif); letter-spacing: -.035em; margin: 1.9rem 0 .75rem; }
 .reading-column > :first-child { margin-top: 0; }
 .reading-column h2:first-child { border: 0; padding-top: 0; }

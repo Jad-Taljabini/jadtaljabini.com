@@ -23,7 +23,7 @@
 .hosting-quotes figcaption { display: flex; flex-direction: column; gap: .35rem; font-size: .875rem; color: var(--soft); }
 .hosting-quotes a { width: fit-content; text-decoration: underline; text-underline-offset: 4px; }
 .related-work > .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; padding-block: clamp(42px, 5vw, 82px); }
-.related-work p:not(.overline) { max-width: 45ch; font-size: 1.05rem; line-height: 1.6; }
+.related-work p { max-width: 45ch; font-size: 1.05rem; line-height: 1.6; }
 @media (max-width: 700px) {
   .stay-intro, .related-work > .wrap, .hosting-quotes, .hosting-stay-grid { grid-template-columns: 1fr; gap: 30px; }
   .stay-register .section-head { flex-wrap: wrap; gap: 8px 16px; }
