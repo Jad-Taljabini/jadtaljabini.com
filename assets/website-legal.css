@@ -1,7 +1,0 @@
-.policy-detail { margin-top: 1rem; color: var(--soft); }
-.policy-detail + p { margin-top: .25rem; font: .82rem/1.5 var(--mono); color: var(--soft); }
-.reading-column h2 { padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink); font: 400 clamp(1.6rem, 3vw, 2.45rem)/1.15 var(--serif); letter-spacing: -.035em; margin: 1.9rem 0 .75rem; }
-.reading-column > :first-child { margin-top: 0; }
-.reading-column h2:first-child { border: 0; padding-top: 0; }
-.reading-column nav, .policy-footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-.reading-column nav { margin-top: 1.3rem; }
