@@ -17,212 +17,158 @@
   <link rel="icon" href="/assets/favicon.svg?v=jt-cream-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="assets/vendor/fonts/geist.css">
-  <link rel="stylesheet" href="assets/object-drawer.css?v=drawer-4">
-  <link rel="stylesheet" href="assets/drawer-opening.css?v=2">
+  <link rel="stylesheet" href="assets/main.css?v=1">
+  <link rel="stylesheet" href="assets/home.css?v=1">
   <link rel="stylesheet" href="assets/hosting-arrival.css?v=drawer-2">
-  <link rel="stylesheet" href="assets/hostario-demo.css?v=drawer-2">
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead wrap">
-    <a class="identity" href="#top"><span class="drawer-mark" aria-hidden="true"><i></i><i></i><i></i></span>Jad Taljabini</a>
-    <nav aria-label="Primary navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-    <span class="local-time meta">Milan, IT <time id="milan-time"></time></span>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="identity" href="#top" aria-label="Jad Taljabini, back to top"><span class="drawer-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="name">Jad Taljabini</span></a>
+    <nav aria-label="Primary">
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#hosting" data-nav="hosting" class="optional">Hosting</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <span class="clock" aria-label="Local time in Milan">Milan <time id="local-time"></time></span>
   </header>
 
   <main id="main">
-    <section class="collection wrap" aria-labelledby="hero-title">
-      <div class="collection-copy">
-        <h1 id="hero-title">The object<br><em>drawer.</em></h1>
-        <p class="intro">I’m Jad. I write software in Milan and hand over apartment keys in Gallarate. Here’s my work, told through four objects.</p>
-        <div class="picker" hidden>
-          <p class="meta" id="picker-title">Pick an object</p>
-          <div class="samples" role="group" aria-labelledby="picker-title">
-            <button type="button" data-select="hostario" aria-label="Show the room key" aria-pressed="true" title="The Room Key"><img src="assets/objects/room-key-thumb.jpg" width="160" height="120" alt=""></button>
-            <button type="button" data-select="water-alert" aria-label="Show the water glass" aria-pressed="false" title="The Water Glass"><img src="assets/objects/water-glass-thumb.jpg" width="160" height="120" alt=""></button>
-            <button type="button" data-select="havannah" aria-label="Show the game board" aria-pressed="false" title="The Game Board"><img src="assets/objects/game-stones-thumb.jpg" width="160" height="120" alt=""></button>
-            <button type="button" data-select="intouch" aria-label="Show the Bluetooth beacon" aria-pressed="false" title="The Bluetooth Beacon"><img src="assets/objects/beacon-thumb.jpg" width="160" height="120" alt=""></button>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">The object <em>drawer.</em></h1>
+      <p class="intro">I’m Jad. I write software in Milan and hand over apartment keys in Gallarate. Here’s my work, told through four objects.</p>
+
+      <div class="desk">
+        <div class="tray" aria-hidden="true"></div>
+        <nav class="fan" aria-label="The four objects">
+          <a class="print" href="#hostario" aria-label="The room key: Hostario"><img src="assets/objects/room-key.jpg" width="1280" height="960" alt="" fetchpriority="high"><span>01 · The room key</span></a>
+          <a class="print" href="#water-alert" aria-label="The water glass: Water Alert"><img src="assets/objects/water-glass-print.jpg" width="480" height="360" alt=""><span>02 · The water glass</span></a>
+          <a class="print" href="#havannah" aria-label="The game board: Havannah UI Fuzzer"><img src="assets/objects/game-stones-print.jpg" width="480" height="360" alt=""><span>03 · The game board</span></a>
+          <a class="print" href="#intouch" aria-label="The beacon: inTouch"><img src="assets/objects/beacon-print.jpg" width="480" height="360" alt=""><span>04 · The beacon</span></a>
+        </nav>
+        <div class="front" aria-hidden="true"><div class="label"><span>Jad Taljabini</span></div><i class="pull"></i></div>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-label="Work">
+      <span class="anchor" id="hostario"></span>
+      <article class="chapter t-key" aria-labelledby="t-hostario">
+        <div class="chapter-inner">
+          <figure class="chapter-photo" data-reveal><img class="blend" src="assets/objects/room-key.jpg" width="1280" height="960" alt="A brass key on a worn black hotel fob, laid on vermilion paper." loading="lazy"></figure>
+          <div class="chapter-copy">
+            <h2 id="t-hostario" data-reveal>The room key.</h2>
+            <ul class="chips mono" data-reveal style="--d:.08s"><li>01 / 04</li><li>Hostario</li><li>iOS app</li></ul>
+            <p class="note" data-reveal style="--d:.14s">A key changes hands once. The guest’s name goes on a contract, a report and a receipt. In Hostario I can check the spelling once and carry it through all three.</p>
+            <p class="desc" data-reveal style="--d:.2s">One guest, one record. I built an iOS app to carry the details from a document scan to the rental contract and receipt.</p>
+            <div class="actions" data-reveal style="--d:.26s">
+              <a class="btn btn-solid" href="assets/hostario-demo/index.html">Try check-in <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a class="btn btn-line ext" href="https://apps.apple.com/it/app/hostario/id6753862247" target="_blank" rel="noreferrer">App Store <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="drawer" role="region" aria-label="Object collection">
-        <audio id="paper-turn" src="assets/objects/paper-turn.wav" preload="auto" aria-hidden="true"></audio>
-        <div class="drawer-stack">
-          <article class="object-print theme-hostario" data-object="hostario">
-            <div class="object-photo">
-              <div class="print-faces">
-                <div class="print-front">
-                  <img src="assets/objects/room-key.jpg" width="1280" height="960" alt="A brass key on a worn black hotel fob, laid on vermilion paper." fetchpriority="high">
-                  <span class="print-code">Obj. 01</span>
-                </div>
-                <div class="print-back" id="note-1" aria-hidden="true">
-                  <span class="note-label meta">Object 01 / Field note</span>
-                  <p>A key changes hands once. The guest’s name goes on a contract, a report and a receipt. In Hostario I can check the spelling once and carry it through all three.</p>
-                </div>
-              </div>
-              <button type="button" class="turn-print" aria-controls="note-1" aria-expanded="false" hidden><span>Turn over</span></button>
+      </article>
+
+      <span class="anchor" id="water-alert"></span>
+      <article class="chapter t-glass" aria-labelledby="t-water">
+        <div class="chapter-inner">
+          <figure class="chapter-photo" data-reveal><img class="blend" src="assets/objects/water-glass.jpg" width="1280" height="960" alt="A fluted drinking glass casting a blue shadow through the water." loading="lazy"></figure>
+          <div class="chapter-copy">
+            <h2 id="t-water" data-reveal>The water glass.</h2>
+            <ul class="chips mono" data-reveal style="--d:.08s"><li>02 / 04</li><li>Water Alert</li><li>watchOS · iOS</li></ul>
+            <p class="note" data-reveal style="--d:.14s">A glass of water takes a few seconds to drink. Logging it should take less. On the watch, I kept that part to a tap and left the day’s history on the phone.</p>
+            <p class="desc" data-reveal style="--d:.2s">A glass is easy to forget. A tap on the watch logs it, and the day’s total shows up on iPhone and iPad.</p>
+            <div class="actions" data-reveal style="--d:.26s">
+              <a class="btn btn-solid ext" href="https://apps.apple.com/it/app/water-alert/id6443403237?l=en-GB" target="_blank" rel="noreferrer">See the app <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
-            <div class="print-caption"><div><p class="meta">Hostario</p><h2>The room key</h2></div>
-              <a class="inspect" href="assets/hostario-demo/index.html" data-open-project="hostario" aria-haspopup="dialog">Try check-in<span aria-hidden="true">+</span></a>
-            </div>
-          </article>
-          <article class="object-print theme-water-alert" data-object="water-alert" hidden>
-            <div class="object-photo">
-              <div class="print-faces">
-                <div class="print-front">
-                  <img src="assets/objects/water-glass.jpg" width="1280" height="960" alt="A fluted drinking glass casting a blue shadow through the water." loading="lazy">
-                  <span class="print-code">Obj. 02</span>
-                </div>
-                <div class="print-back" id="note-2" aria-hidden="true">
-                  <span class="note-label meta">Object 02 / Field note</span>
-                  <p>A glass of water takes a few seconds to drink. Logging it should take less. On the watch, I kept that part to a tap and left the day’s history on the phone.</p>
-                </div>
-              </div>
-              <button type="button" class="turn-print" aria-controls="note-2" aria-expanded="false" hidden><span>Turn over</span></button>
-            </div>
-            <div class="print-caption"><div><p class="meta">Water Alert</p><h2>The water glass</h2></div>
-              <a class="inspect" href="https://apps.apple.com/it/app/water-alert/id6443403237?l=en-GB" data-open-project="water-alert" aria-haspopup="dialog">See the app<span aria-hidden="true">+</span></a>
-            </div>
-          </article>
-          <article class="object-print theme-havannah" data-object="havannah" hidden>
-            <div class="object-photo">
-              <div class="print-faces">
-                <div class="print-front">
-                  <img src="assets/objects/game-stones.jpg" width="1280" height="960" alt="Black and ivory stones on a small wooden hexagonal board." loading="lazy">
-                  <span class="print-code">Obj. 03</span>
-                </div>
-                <div class="print-back" id="note-3" aria-hidden="true">
-                  <span class="note-label meta">Object 03 / Field note</span>
-                  <p>Most players stop clicking when a game ends. My test keeps going. If another stone appears on the board, I have a sequence of moves I can play back.</p>
-                </div>
-              </div>
-              <button type="button" class="turn-print" aria-controls="note-3" aria-expanded="false" hidden><span>Turn over</span></button>
-            </div>
-            <div class="print-caption"><div><p class="meta">Havannah UI Fuzzer</p><h2>The game board</h2></div>
-              <a class="inspect" href="https://github.com/Jad-Taljabini/rlc/tree/UI_Fuzzer/projects/Havannah" data-open-project="havannah" aria-haspopup="dialog">See the test<span aria-hidden="true">+</span></a>
-            </div>
-          </article>
-          <article class="object-print theme-intouch" data-object="intouch" hidden>
-            <div class="object-photo">
-              <div class="print-faces">
-                <div class="print-front">
-                  <img src="assets/objects/beacon.jpg" width="1280" height="960" alt="A transparent blue Bluetooth beacon with its battery and circuit board visible." loading="lazy">
-                  <span class="print-code">Obj. 04</span>
-                </div>
-                <div class="print-back" id="note-4" aria-hidden="true">
-                  <span class="note-label meta">Object 04 / Field note</span>
-                  <p>GPS won’t tell you which room you’re in. A phone can listen for nearby Bluetooth beacons, though. I built the app that collected those signals for an indoor occupancy study.</p>
-                </div>
-              </div>
-              <button type="button" class="turn-print" aria-controls="note-4" aria-expanded="false" hidden><span>Turn over</span></button>
-            </div>
-            <div class="print-caption"><div><p class="meta">inTouch</p><h2>The beacon</h2></div>
-              <a class="inspect" href="docs/Indoor_Location_Detection_Poster.pdf" data-open-project="intouch" aria-haspopup="dialog">See the study<span aria-hidden="true">+</span></a>
-            </div>
-          </article>
+          </div>
         </div>
-        <div class="drawer-controls" hidden><span class="meta" id="object-position" aria-live="polite" aria-atomic="true">01 / 04 · The room key</span>
-          <div><button type="button" data-step="-1" aria-label="Previous object"><span class="chevron prev"></span></button><button type="button" data-step="1" aria-label="Next object"><span class="chevron"></span></button></div>
+      </article>
+
+      <span class="anchor" id="havannah"></span>
+      <article class="chapter t-stones" aria-labelledby="t-havannah">
+        <div class="chapter-inner">
+          <figure class="chapter-photo" data-reveal><img class="blend" src="assets/objects/game-stones.jpg" width="1280" height="960" alt="Black and ivory stones on a small wooden hexagonal board." loading="lazy"></figure>
+          <div class="chapter-copy">
+            <h2 id="t-havannah" data-reveal>The game board.</h2>
+            <ul class="chips mono" data-reveal style="--d:.08s"><li>03 / 04</li><li>Havannah UI Fuzzer</li><li>Test engine</li></ul>
+            <p class="note" data-reveal style="--d:.14s">Most players stop clicking when a game ends. My test keeps going. If another stone appears on the board, I have a sequence of moves I can play back.</p>
+            <p class="desc" data-reveal style="--d:.2s">What happens if you keep playing after the game ends? My test engine tries sequences of moves and checks the board after each one.</p>
+            <div class="actions" data-reveal style="--d:.26s">
+              <a class="btn btn-solid ext" href="https://github.com/Jad-Taljabini/rlc/tree/UI_Fuzzer/projects/Havannah" target="_blank" rel="noreferrer">See the test on GitHub <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <span class="anchor" id="intouch"></span>
+      <article class="chapter t-beacon" aria-labelledby="t-intouch">
+        <div class="chapter-inner">
+          <figure class="chapter-photo" data-reveal><img class="blend" src="assets/objects/beacon.jpg" width="1280" height="960" alt="A transparent blue Bluetooth beacon with its battery and circuit board visible." loading="lazy"></figure>
+          <div class="chapter-copy">
+            <h2 id="t-intouch" data-reveal>The beacon.</h2>
+            <ul class="chips mono" data-reveal style="--d:.08s"><li>04 / 04</li><li>inTouch</li><li>MIT research</li></ul>
+            <p class="note" data-reveal style="--d:.14s">GPS won’t tell you which room you’re in. A phone can listen for nearby Bluetooth beacons, though. I built the app that collected those signals for an indoor occupancy study.</p>
+            <p class="desc" data-reveal style="--d:.2s">For an indoor occupancy study with MIT, I built the iPhone tool that listens for Bluetooth beacons and records their signal strength.</p>
+            <div class="actions" data-reveal style="--d:.26s">
+              <a class="btn btn-solid ext" href="docs/Indoor_Location_Detection_Poster.pdf" target="_blank" rel="noreferrer">See the study <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="hosting" id="hosting" aria-labelledby="hosting-title">
+      <div class="hosting-inner">
+        <div>
+          <h2 id="hosting-title" data-reveal>On the other side of the <em>key.</em></h2>
+          <p data-reveal style="--d:.1s">I host and co-host apartments near Malpensa. For guests, check-in is the moment they get the keys. On my side there’s a document to check, a stay to register and a door to open.</p>
+          <div class="actions" data-reveal style="--d:.18s">
+            <a class="btn btn-solid" href="hospitality.html" data-hosting-arrival>Visit the apartments <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+        <div class="stays" data-reveal style="--d:.1s">
+          <figure class="stay"><img src="assets/hospitality/modern.jpg" width="960" height="1280" alt="Living room of the Lovely &amp; Modern Flat in Gallarate." loading="lazy"><figcaption>Lovely &amp; Modern <span>Host</span></figcaption></figure>
+          <figure class="stay"><img src="assets/hospitality/boutique.jpg" width="1200" height="800" alt="Sunlight across the bed at La Boutique Residence in Gallarate." loading="lazy"><figcaption>La Boutique Residence <span>Host</span></figcaption></figure>
+          <figure class="stay"><img src="assets/hospitality/residence.jpg" width="960" height="1258" alt="Living area of an apartment in an elegant Gallarate residence." loading="lazy"><figcaption>Elegant residence <span>Co-host</span></figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="index wrap" id="work" aria-labelledby="work-title">
-      <div class="section-head"><h2 id="work-title">Project index<span class="period">.</span></h2><span class="meta">4 entries</span></div>
-      <ol class="index-list">
-        <li id="entry-hostario"><span class="entry-num meta" aria-hidden="true">01</span>
-          <h3><a href="assets/hostario-demo/index.html" data-open-project="hostario" aria-haspopup="dialog">Hostario<span class="index-plus" aria-hidden="true">+</span></a></h3>
-          <p>One guest, one record. I built an iOS app to carry the details from a document scan to the rental contract and receipt.</p><a class="source-link" href="https://apps.apple.com/it/app/hostario/id6753862247" target="_blank" rel="noreferrer" aria-label="App Store — Hostario">App Store</a></li>
-        <li id="entry-water-alert"><span class="entry-num meta" aria-hidden="true">02</span>
-          <h3><a href="https://apps.apple.com/it/app/water-alert/id6443403237?l=en-GB" data-open-project="water-alert" aria-haspopup="dialog">Water Alert<span class="index-plus" aria-hidden="true">+</span></a></h3>
-          <p>A glass is easy to forget. A tap on the watch logs it, and the day’s total shows up on iPhone and iPad.</p><a class="source-link" href="https://apps.apple.com/it/app/water-alert/id6443403237?l=en-GB" target="_blank" rel="noreferrer" aria-label="App Store — Water Alert">App Store</a></li>
-        <li id="entry-havannah"><span class="entry-num meta" aria-hidden="true">03</span>
-          <h3><a href="https://github.com/Jad-Taljabini/rlc/tree/UI_Fuzzer/projects/Havannah" data-open-project="havannah" aria-haspopup="dialog">Havannah UI Fuzzer<span class="index-plus" aria-hidden="true">+</span></a></h3>
-          <p>What happens if you keep playing after the game ends? My test engine tries sequences of moves and checks the board after each one.</p><a class="source-link" href="https://github.com/Jad-Taljabini/rlc/tree/UI_Fuzzer/projects/Havannah" target="_blank" rel="noreferrer" aria-label="GitHub — Havannah UI Fuzzer">GitHub</a></li>
-        <li id="entry-intouch"><span class="entry-num meta" aria-hidden="true">04</span>
-          <h3><a href="docs/Indoor_Location_Detection_Poster.pdf" data-open-project="intouch" aria-haspopup="dialog">inTouch<span class="index-plus" aria-hidden="true">+</span></a></h3>
-          <p>For an indoor occupancy study with MIT, I built the iPhone tool that listens for Bluetooth beacons and records their signal strength.</p><a class="source-link" href="docs/Indoor_Location_Detection_Poster.pdf" target="_blank" rel="noreferrer" aria-label="Research poster — inTouch">Research poster</a></li>
-      </ol>
-    </section>
-
-    <section class="places" id="hospitality" aria-labelledby="hosting-title">
-      <div class="places-inner wrap">
-        <div class="places-copy">
-          <h2 id="hosting-title">On the other side<br>of the <em>key.</em></h2>
-          <p>I host and co-host apartments near Malpensa. For guests, check-in is the moment they get the keys. On my side there’s a document to check, a stay to register and a door to open.</p>
-          <a class="line-link" href="hospitality.html" data-hosting-arrival>Visit the apartments</a>
-        </div>
-        <figure class="stay-photo"><img src="assets/hospitality/boutique.jpg" alt="Sunlight across the bed at La Boutique Residence in Gallarate." width="1200" height="800" loading="lazy"><figcaption>La Boutique Residence <span>Gallarate</span></figcaption></figure>
-      </div>
-    </section>
-
-    <section id="about" class="bio wrap" aria-labelledby="about-title">
-      <div class="portrait"><img src="assets/profile.png" alt="Jad Taljabini" width="740" height="646" loading="lazy"></div>
-      <div class="bio-copy">
-        <h2 id="about-title">Jad Taljabini<span class="period">.</span></h2>
-        <p>I studied computer engineering at Politecnico di Milano. For my final project, I taught a program to play a board game badly on purpose, to see where the interface would break.</p>
-        <dl class="history" id="background-title" aria-label="Work and study">
-          <div><dt>2023–2026</dt><dd>Computer Engineering, BSc<small>Politecnico di Milano</small></dd></div>
-          <div><dt>2024–2025</dt><dd>Maths &amp; English tutor<small>TOP Project · Università Bicocca</small></dd></div>
-          <div><dt>2022–2023</dt><dd>iOS developer, inTouch<small>Indoor occupancy research · MIT collaboration</small></dd></div>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <figure class="portrait" data-reveal><img src="assets/profile.png" width="740" height="646" alt="Portrait of Jad Taljabini" loading="lazy"><figcaption>Jad</figcaption></figure>
+      <div class="about-copy">
+        <h2 id="about-title" data-reveal>Jad Taljabini<span>.</span></h2>
+        <p data-reveal style="--d:.08s">I studied computer engineering at Politecnico di Milano. For my final project, I taught a program to play a board game badly on purpose, to see where the interface would break.</p>
+        <dl class="history" data-reveal style="--d:.14s" aria-label="Work and study">
+          <div><dt class="mono">2023–2026</dt><dd>Computer Engineering, BSc<small>Politecnico di Milano</small></dd></div>
+          <div><dt class="mono">2024–2025</dt><dd>Maths &amp; English tutor<small>TOP Project · Università Bicocca</small></dd></div>
+          <div><dt class="mono">2022–2023</dt><dd>iOS developer, inTouch<small>Indoor occupancy research · MIT collaboration</small></dd></div>
         </dl>
+        <div class="actions" data-reveal style="--d:.2s">
+          <a class="btn btn-line ext" href="https://www.linkedin.com/in/jad-taljabini/" target="_blank" rel="noreferrer">LinkedIn <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-line ext" href="https://github.com/Jad-Taljabini" target="_blank" rel="noreferrer">GitHub <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="colophon" id="contact"><div class="wrap">
-    <div class="contact-line"><h2 id="contact-title">Say <em>hello.</em></h2><a class="email" href="mailto:business@jadtaljabini.com">business@jadtaljabini.com</a></div>
-    <div class="footer-links"><p>© 2026 Jad Taljabini</p><a href="https://www.linkedin.com/in/jad-taljabini/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/Jad-Taljabini" target="_blank" rel="noreferrer">GitHub</a><a class="top-link" href="#top">Back to top</a></div>
-    <div class="policy-links"><a href="privacy.html">Website privacy &amp; cookies</a><a href="terms.html">Website terms</a><a href="apps/hostario/privacy">Hostario privacy</a><a href="apps/water-alert/privacy">Water Alert privacy</a></div>
-  </div></footer>
-
-  <dialog class="walkthrough" id="project-walkthrough" aria-labelledby="walkthrough-title" aria-describedby="walkthrough-description">
-    <div class="walkthrough-shell">
-      <header class="walkthrough-header">
-        <div>
-          <p class="walkthrough-project" id="walkthrough-project"></p>
-          <p class="walkthrough-position" id="walkthrough-position"></p>
-        </div>
-        <button class="walkthrough-close" type="button" data-close-walkthrough aria-label="Close project walkthrough">
-          <span aria-hidden="true"></span><span aria-hidden="true"></span>
-        </button>
-      </header>
-
-      <div class="walkthrough-body">
-        <figure class="walkthrough-visual">
-          <img id="walkthrough-image" alt="">
-          <figcaption>Conceptual product visual</figcaption>
-        </figure>
-        <div class="walkthrough-copy">
-          <p class="walkthrough-step-label" id="walkthrough-step-label"></p>
-          <h2 id="walkthrough-title"></h2>
-          <p id="walkthrough-description"></p>
-          <div class="walkthrough-dots" id="walkthrough-dots" aria-label="Walkthrough steps"></div>
-        </div>
+  <footer class="site-foot" id="contact" aria-labelledby="contact-title">
+    <div class="site-foot-inner">
+      <h2 id="contact-title" data-reveal>Say <em>hello.</em></h2>
+      <a class="email" href="mailto:business@jadtaljabini.com" data-reveal style="--d:.1s"><span class="ring" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><u>business@jadtaljabini.com</u></a>
+      <div class="foot">
+        <p>© 2026 Jad Taljabini · Milan</p>
+        <a href="https://www.linkedin.com/in/jad-taljabini/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/Jad-Taljabini" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="#top">Back to top ↑</a>
       </div>
-
-      <footer class="walkthrough-footer">
-        <button class="walkthrough-back" type="button" data-walkthrough-back>Back</button>
-        <p class="walkthrough-footer-position" id="walkthrough-footer-position">1 of 4</p>
-        <button class="walkthrough-next" type="button" data-walkthrough-next>Next step</button>
-      </footer>
+      <div class="policies"><a href="privacy.html">Website privacy &amp; cookies</a><a href="terms.html">Website terms</a><a href="apps/hostario/privacy">Hostario privacy</a><a href="apps/water-alert/privacy">Water Alert privacy</a></div>
     </div>
-  </dialog>
+  </footer>
 
-  <dialog class="drawer-opening" aria-label="Opening the object drawer">
-    <div class="opening-surface" aria-hidden="true"></div>
-    <div class="opening-stage" aria-hidden="true">
-      <div class="opening-tray-back"></div>
-      <div class="opening-prints"></div>
-      <div class="opening-tray-front"><div class="label-holder"><span>Jad Taljabini</span></div></div>
-      <div class="opening-shadow"></div>
-    </div>
-  </dialog>
-  <script src="assets/drawer-opening.js?v=2" defer></script>
+  <script src="assets/main.js?v=1" defer></script>
   <script src="assets/hosting-arrival.js?v=3" defer></script>
-  <script src="assets/object-drawer.js?v=drawer-3" defer></script>
-  <script src="assets/hostario-demo.js?v=drawer-2" defer></script>
-  <script src="assets/walkthrough-images.js?v=20260710-4" defer></script>
-  <script src="assets/site.js?v=object-drawer-1" defer></script>
 </body>
 </html>

@@ -16,79 +16,131 @@
   <link rel="icon" href="/assets/favicon.svg?v=jt-cream-1" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="assets/vendor/fonts/geist.css">
-  <link rel="stylesheet" href="assets/object-drawer.css?v=drawer-4">
-  <link rel="stylesheet" href="assets/hospitality.css?v=drawer-2">
+  <link rel="stylesheet" href="assets/main.css?v=1">
+  <link rel="stylesheet" href="assets/stays.css?v=1">
 </head>
-<body class="stays-page">
-  <a class="skip-link" href="#hosting-main">Skip to content</a>
-  <header class="masthead wrap">
-    <a class="identity" href="index.html" aria-label="Jad Taljabini, home"><span class="drawer-mark" aria-hidden="true"><i></i><i></i><i></i></span>Jad Taljabini</a>
-    <nav aria-label="Primary navigation"><a href="index.html#work">Work</a><a href="#stays">Stays</a><a href="#guest-notes">Guests</a></nav>
-    <span class="local-time meta">Gallarate, IT</span>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="identity" href="index.html" aria-label="Jad Taljabini, home"><span class="drawer-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="name">Jad Taljabini</span></a>
+    <nav aria-label="Primary">
+      <a href="index.html#work">Work</a>
+      <a href="#stays" data-nav="stays">Stays</a>
+      <a href="#guest-notes" data-nav="guest-notes" class="optional">Guests</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <span class="clock" aria-label="Local time in Gallarate">Gallarate <time id="local-time"></time></span>
   </header>
-  <main id="hosting-main">
-    <section class="stay-intro wrap" aria-labelledby="hosting-page-title">
-      <div class="places-copy"><a class="hosting-back" href="index.html#hospitality">Back to the object drawer</a>
-        <h1 id="hosting-page-title">Keys to<br><em>Gallarate.</em></h1>
-        <p id="approach-title">I host and co-host apartments near Milan Malpensa. Before a guest arrives, I answer their questions and arrange check-in. Once they have the keys, I’m still the person they can reach.</p>
-        <a class="line-link" href="#stays">See the apartments</a>
+
+  <main id="main">
+    <section class="stay-hero wrap" aria-labelledby="hosting-page-title">
+      <div class="stay-hero-copy">
+        <a class="back" href="index.html#hosting"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M13 7H2m4-4L2 7l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the object drawer</a>
+        <h1 id="hosting-page-title">Keys to <em>Gallarate.</em></h1>
+        <p>I host and co-host apartments near Milan Malpensa. Before a guest arrives, I answer their questions and arrange check-in. Once they have the keys, I’m still the person they can reach.</p>
+        <div class="actions">
+          <a class="btn btn-solid down" href="#stays">See the apartments <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v11M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
       </div>
-      <figure class="stay-photo"><img src="assets/hospitality/boutique.jpg" alt="A bright bedroom with a double bed at La Boutique Residence" width="1200" height="800" fetchpriority="high"><figcaption>La Boutique Residence <span>Gallarate</span></figcaption></figure>
+      <figure class="arch">
+        <div class="arch-frame">
+          <div class="arch-window">
+            <img src="assets/hospitality/boutique.jpg" width="1200" height="800" alt="A bright bedroom with a double bed at La Boutique Residence" fetchpriority="high">
+            <div class="door" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="threshold" aria-hidden="true"></div>
+        <figcaption class="mono"><b>La Boutique Residence</b><span>Gallarate</span></figcaption>
+      </figure>
     </section>
-    <section class="stay-register wrap" id="stays" aria-labelledby="stays-title">
-      <div class="section-head"><h2 id="stays-title">The apartments<span class="period">.</span></h2><span class="meta">Selected stays</span></div>
-      <div class="hosting-stay-grid">
-          <article class="hosting-stay">
-            <a href="https://www.airbnb.com/rooms/1612315671054393036" target="_blank" rel="noreferrer" aria-label="View La Boutique Residence on Airbnb (opens in a new tab)">
-              <div class="hosting-stay-photo"><img src="assets/hospitality/boutique.jpg" alt="Bedroom at La Boutique Residence" width="1200" height="800" loading="lazy"><span>01</span></div>
-              <p class="hosting-role">Host · Gallarate</p>
+
+    <section class="stays-list wrap" id="stays" aria-labelledby="stays-title">
+      <div class="section-head" data-reveal><h2 id="stays-title">The apartments<span>.</span></h2><p class="mono">Selected stays · Gallarate</p></div>
+      <div class="stay-grid">
+        <article class="stay-card" data-reveal>
+          <a href="https://www.airbnb.com/rooms/1612315671054393036" target="_blank" rel="noreferrer" aria-label="View La Boutique Residence on Airbnb (opens in a new tab)">
+            <div class="stay-card-photo"><img src="assets/hospitality/boutique.jpg" alt="Bedroom at La Boutique Residence" width="1200" height="800" loading="lazy"><span class="mono">01</span></div>
+            <div class="stay-card-body">
               <h3>La Boutique<br>Residence</h3>
+              <p class="role mono">Host · Gallarate</p>
               <p>A quiet retreat in the heart of town, with private parking and a calm, welcoming feel.</p>
-              <span class="hosting-stay-cta">View on Airbnb</span>
-            </a>
-          </article>
-          <article class="hosting-stay">
-            <a href="https://www.airbnb.com/rooms/1422541452293228569" target="_blank" rel="noreferrer" aria-label="View Lovely & Modern Flat near MXP and train station on Airbnb (opens in a new tab)">
-              <div class="hosting-stay-photo"><img src="assets/hospitality/modern.jpg" alt="Interior of Lovely &amp; Modern Flat in Gallarate" width="960" height="1280" loading="lazy"><span>02</span></div>
-              <p class="hosting-role">Host · Gallarate</p>
+              <span class="stay-card-cta">View on Airbnb <i aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+            </div>
+          </a>
+        </article>
+        <article class="stay-card" data-reveal style="--d:.08s">
+          <a href="https://www.airbnb.com/rooms/1422541452293228569" target="_blank" rel="noreferrer" aria-label="View Lovely &amp; Modern Flat near MXP and train station on Airbnb (opens in a new tab)">
+            <div class="stay-card-photo"><img src="assets/hospitality/modern.jpg" alt="Interior of Lovely &amp; Modern Flat in Gallarate" width="960" height="1280" loading="lazy"><span class="mono">02</span></div>
+            <div class="stay-card-body">
               <h3>Lovely &amp; Modern Flat<br>near MXP and train station</h3>
+              <p class="role mono">Host · Gallarate</p>
               <p>A bright apartment with a balcony, convenient for Malpensa and exploring the area.</p>
-              <span class="hosting-stay-cta">View on Airbnb</span>
-            </a>
-          </article>
-          <article class="hosting-stay">
-            <a href="https://www.airbnb.com/rooms/51615226" target="_blank" rel="noreferrer" aria-label="View Lovely apartment in Gallarate in elegant residence on Airbnb (opens in a new tab)">
-              <div class="hosting-stay-photo"><img src="assets/hospitality/residence.jpg" alt="Living area of the apartment in an elegant Gallarate residence" width="960" height="1258" loading="lazy"><span>03</span></div>
-              <p class="hosting-role">Co-host · Gallarate</p>
+              <span class="stay-card-cta">View on Airbnb <i aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+            </div>
+          </a>
+        </article>
+        <article class="stay-card" data-reveal style="--d:.16s">
+          <a href="https://www.airbnb.com/rooms/51615226" target="_blank" rel="noreferrer" aria-label="View Lovely apartment in Gallarate in elegant residence on Airbnb (opens in a new tab)">
+            <div class="stay-card-photo"><img src="assets/hospitality/residence.jpg" alt="Living area of the apartment in an elegant Gallarate residence" width="960" height="1258" loading="lazy"><span class="mono">03</span></div>
+            <div class="stay-card-body">
               <h3>Lovely apartment<br>in an elegant residence</h3>
+              <p class="role mono">Co-host · Gallarate</p>
               <p>A comfortable base in a residential setting with a shared garden and tennis court.</p>
-              <span class="hosting-stay-cta">View on Airbnb</span>
-            </a>
-          </article>
+              <span class="stay-card-cta">View on Airbnb <i aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+            </div>
+          </a>
+        </article>
       </div>
     </section>
 
-    <section class="hosting-reviews wrap" id="guest-notes" aria-labelledby="reviews-title">
-      <h2 id="reviews-title">The guestbook<span class="period">.</span></h2>
-      <div class="hosting-quotes">
-        <figure>
-          <span class="hosting-quote-mark" aria-hidden="true">“</span>
-          <blockquote>Very helpful and attentive host.</blockquote>
-          <figcaption><strong>Miriam</strong><span>La Boutique Residence · July 2026</span><a href="https://www.airbnb.com/rooms/1612315671054393036" target="_blank" rel="noreferrer">Guest review on Airbnb</a></figcaption>
-        </figure>
-        <figure>
-          <span class="hosting-quote-mark" aria-hidden="true">“</span>
-          <blockquote>Jad is attentive.</blockquote>
-          <figcaption><strong>Nathalie</strong><span>La Boutique Residence · September 2026</span><a href="https://www.airbnb.com/rooms/1612315671054393036" target="_blank" rel="noreferrer">Guest review on Airbnb</a></figcaption>
-        </figure>
+    <section class="guestbook" id="guest-notes" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <h2 id="reviews-title" data-reveal>The guestbook<span>.</span></h2>
+        <div class="quotes">
+          <figure data-reveal>
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>Very helpful and attentive host.</blockquote>
+            <figcaption><strong>Miriam</strong><span>La Boutique Residence · July 2026</span><a href="https://www.airbnb.com/rooms/1612315671054393036" target="_blank" rel="noreferrer">Guest review on Airbnb</a></figcaption>
+          </figure>
+          <figure data-reveal style="--d:.1s">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>Jad is attentive.</blockquote>
+            <figcaption><strong>Nathalie</strong><span>La Boutique Residence · September 2026</span><a href="https://www.airbnb.com/rooms/1612315671054393036" target="_blank" rel="noreferrer">Guest review on Airbnb</a></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="places related-work"><div class="wrap">
-      <h2>The room <em>key.</em></h2>
-      <div><p>I also build Hostario, the iOS app for the paperwork behind a stay. You can try a sample check-in in my portfolio.</p><a class="line-link" href="index.html#work">Explore Hostario</a></div>
-    </div></section>
+    <section class="key-band t-key" aria-labelledby="key-title">
+      <div class="key-band-inner wrap">
+        <img class="blend" src="assets/objects/room-key.jpg" width="1280" height="960" alt="A brass key on a worn black hotel fob, laid on vermilion paper." loading="lazy" data-reveal>
+        <div>
+          <h2 id="key-title" data-reveal>The room key.</h2>
+          <p data-reveal style="--d:.08s">I also build Hostario, the iOS app for the paperwork behind a stay. You can try a sample check-in in my portfolio.</p>
+          <div class="actions" data-reveal style="--d:.16s">
+            <a class="btn btn-solid" href="index.html#hostario">Explore Hostario <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn-line" href="assets/hostario-demo/index.html">Try check-in <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="colophon"><div class="wrap"><div class="footer-links"><p>© 2026 Jad Taljabini</p><a href="index.html#contact">Contact</a><a href="#hosting-main">Back to top</a></div><div class="policy-links"><a href="privacy.html">Website privacy &amp; cookies</a><a href="terms.html">Website terms</a></div></div></footer>
+
+  <footer class="site-foot" id="contact" aria-labelledby="contact-title">
+    <div class="site-foot-inner">
+      <h2 id="contact-title" data-reveal>Say <em>hello.</em></h2>
+      <a class="email" href="mailto:business@jadtaljabini.com" data-reveal style="--d:.1s"><span class="ring" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><u>business@jadtaljabini.com</u></a>
+      <div class="foot">
+        <p>© 2026 Jad Taljabini · Gallarate</p>
+        <a href="index.html">Home</a>
+        <a href="https://www.linkedin.com/in/jad-taljabini/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+      <div class="policies"><a href="privacy.html">Website privacy &amp; cookies</a><a href="terms.html">Website terms</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/main.js?v=1" defer></script>
 </body>
 </html>
