@@ -1,0 +1,102 @@
+/* Homepage footer: a receipt for the visit, fed out of a slot when the footer comes into view (receipt.js). */
+.hello { display: grid; grid-template-columns: minmax(0, 1fr) min(380px, 100%); align-items: start; gap: clamp(40px, 6vw, 110px); }
+.hello-copy { padding-top: clamp(0px, 3vw, 48px); }
+.hello h2 { font-size: clamp(4.2rem, 11.5vw, 12rem); }
+.hello + .foot { margin-top: clamp(64px, 8vw, 110px); }
+.till { width: 100%; max-width: 380px; }
+
+/* ---------- The slot ---------- */
+.slot {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: 10px;
+  padding: 10px 10px 28px 16px; border-radius: 16px; background: linear-gradient(#292c26, #20231e);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), inset 0 0 0 1px rgb(255 255 255 / .04), 0 20px 30px -22px #000;
+}
+.led { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #2f5c3b; box-shadow: 0 0 0 3px rgb(63 155 92 / .1); transition: background .3s, box-shadow .3s; }
+.till.is-printing .led { background: #67d68b; box-shadow: 0 0 0 3px rgb(63 155 92 / .22), 0 0 14px #3f9b5c; animation: blink .4s steps(2, jump-none) infinite alternate; }
+@keyframes blink { to { opacity: .35; } }
+.slot-label { margin-right: auto; color: #a9ab9f; font: 500 .68rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.reprint {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px 0 13px;
+  border: 0; border-radius: 999px; background: rgb(243 238 226 / .08); color: var(--cream);
+  font: 500 .68rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; transition: background .25s, opacity .25s;
+}
+.reprint:hover { background: rgb(243 238 226 / .16); }
+.reprint svg { width: 12px; height: 12px; transition: rotate .6s var(--ease); }
+.reprint:hover svg { rotate: 200deg; }
+.till.is-printing .reprint, .till.is-tearing .reprint { opacity: .45; cursor: progress; }
+.slit {
+  position: absolute; left: 16px; right: 16px; bottom: 10px; height: 6px; border-radius: 4px;
+  background: #060706; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgb(255 255 255 / .08);
+}
+
+/* ---------- The paper ---------- */
+/* Paper hangs in front of the slot's lower lip; only its top is cut off, at the middle of the slit. */
+.feed {
+  position: relative; z-index: 2; margin: -13px 24px 0;
+  clip-path: inset(0 -80px -100vh -80px);
+  filter: drop-shadow(0 22px 20px rgb(0 0 0 / .45));
+}
+.receipt {
+  --dash: linear-gradient(90deg, rgb(35 34 30 / .55) 50%, transparent 0) 0 0 / 6px 1px repeat-x;
+  position: relative; padding: 24px 20px 34px; transform-origin: 50% 0;
+  background: linear-gradient(#e9e4d6, #f6f2e7 46px, #f9f6ed);
+  color: #23221e; font: 500 .74rem/1.65 var(--mono); letter-spacing: .04em; text-transform: uppercase;
+  text-shadow: 0 0 .6px rgb(35 34 30 / .45);
+  box-shadow: inset 14px 0 18px -16px rgb(0 0 0 / .22), inset -14px 0 18px -16px rgb(0 0 0 / .22);
+  /* Torn edge along the bottom */
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 10px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 10px 100%;
+}
+/* Shadow cast by the slit onto the paper coming out of it */
+.receipt::before { content: ""; position: absolute; inset: 0 0 auto; height: 16px; background: linear-gradient(rgb(0 0 0 / .28), transparent); pointer-events: none; }
+.receipt > * + * { margin-top: 12px; padding-top: 12px; background: var(--dash); }
+.receipt a { text-decoration: none; }
+
+.r-head { display: grid; justify-items: center; gap: 1px; text-align: center; }
+.r-head .drawer-mark { width: 22px; margin-bottom: 9px; }
+.r-head .drawer-mark i, .r-head .drawer-mark i:first-child { background: currentColor; }
+.r-head strong { font-size: 1.04rem; font-weight: 700; letter-spacing: .16em; }
+.r-head span { color: #66645a; }
+.r-row, .r-sum div, .r-total { display: flex; justify-content: space-between; gap: 12px; }
+.r-copy { text-align: center; font-weight: 700; letter-spacing: .12em; }
+
+.r-items { margin-bottom: 0; padding-left: 0; list-style: none; }
+.r-items a { display: flex; align-items: baseline; gap: 6px; margin-inline: -5px; padding-inline: 5px; border-radius: 2px; transition: background .2s, color .2s; }
+.r-items a i { flex: 1; min-width: 12px; border-bottom: 1.5px dotted rgb(35 34 30 / .4); translate: 0 -.3em; }
+.r-items b { min-width: 1.3em; text-align: right; font-weight: 700; }
+.r-items li:not(.is-seen) b { color: #8d8a7e; font-weight: 500; }
+/* Inverse print on hover, like a thermal highlight */
+.r-items a:hover { background: #23221e; color: #f9f6ed; text-shadow: none; }
+.r-items a:hover i { border-color: rgb(249 246 237 / .45); }
+.r-items a:hover b { color: inherit; }
+
+.r-sum { margin-bottom: 0; }
+.r-sum dt { color: #55534a; }
+.r-sum dd { margin: 0; font-variant-numeric: tabular-nums; }
+.r-total {
+  align-items: baseline; padding-top: 14px; font-size: 1.02rem; font-weight: 700; letter-spacing: .06em;
+  background: var(--dash), linear-gradient(90deg, rgb(35 34 30 / .55) 50%, transparent 0) 0 3px / 6px 1px repeat-x;
+}
+.r-pay { display: grid; justify-items: center; gap: 2px; margin-top: 10px; padding-top: 0; background: none; color: #55534a; }
+.r-pay a { color: #23221e; font-weight: 700; text-transform: none; letter-spacing: 0; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+.r-pay a:hover { background-size: 100% 100%; color: #f9f6ed; text-shadow: none; }
+.r-code { display: block; width: 100%; height: 44px; margin-top: 16px; padding: 0; background: none; fill: currentColor; }
+.r-thanks { margin-top: 8px; padding-top: 0; background: none; text-align: center; letter-spacing: .12em; }
+
+/* ---------- Printing ---------- */
+/* is-armed: paper waits inside the slot. is-printing: it feeds out a line at a time. */
+.till.is-armed .receipt { translate: 0 -101%; }
+.till.is-printing .receipt { translate: 0 0; transition: translate 2.6s steps(26, end); }
+.till.is-out .receipt { translate: 0 0; animation: settle 2.4s var(--ease); }
+.till.is-tearing .receipt { translate: 0 0; pointer-events: none; animation: tear .75s cubic-bezier(.5, 0, .85, .35) forwards; }
+@keyframes settle { 18% { rotate: 1.6deg; } 42% { rotate: -1deg; } 66% { rotate: .45deg; } 84% { rotate: -.15deg; } }
+@keyframes tear {
+  14% { translate: 0 1.5%; rotate: -2.5deg; }
+  100% { translate: 40px 70%; rotate: 11deg; opacity: 0; }
+}
+
+/* Below this width the large email address no longer fits beside the receipt */
+@media (max-width: 1023px) {
+  .hello { grid-template-columns: 1fr; gap: 56px; }
+  .hello-copy { padding-top: 0; }
+}

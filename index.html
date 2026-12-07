@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="assets/main.css?v=1">
   <link rel="stylesheet" href="assets/home.css?v=1">
   <link rel="stylesheet" href="assets/hosting-arrival.css?v=drawer-2">
+  <link rel="stylesheet" href="assets/receipt.css?v=1">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -156,8 +157,42 @@
 
   <footer class="site-foot" id="contact" aria-labelledby="contact-title">
     <div class="site-foot-inner">
-      <h2 id="contact-title" data-reveal>Say <em>hello.</em></h2>
-      <a class="email" href="mailto:business@jadtaljabini.com" data-reveal style="--d:.1s"><span class="ring" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><u>business@jadtaljabini.com</u></a>
+      <div class="hello">
+        <div class="hello-copy">
+          <h2 id="contact-title" data-reveal>Say <em>hello.</em></h2>
+          <a class="email" href="mailto:business@jadtaljabini.com" data-reveal style="--d:.1s"><span class="ring" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><u>business@jadtaljabini.com</u></a>
+        </div>
+
+        <div class="till">
+          <div class="slot">
+            <span class="led" aria-hidden="true"></span>
+            <span class="slot-label" aria-hidden="true">Your visit</span>
+            <button class="reprint" type="button">Print again <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11.5 5.5A5 5 0 1 0 12 9M12 2v3.5H8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <i class="slit" aria-hidden="true"></i>
+          </div>
+          <div class="feed">
+            <div class="receipt" role="group" aria-label="Receipt for your visit">
+              <p class="r-head"><span class="drawer-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>Jad Taljabini</strong><span>The object drawer · Milan</span></p>
+              <p class="r-row"><span>Date <span data-r="date">—</span></span><span>Time <span data-r="time">—</span></span></p>
+              <p class="r-copy" data-r="copy" hidden></p>
+              <ol class="r-items">
+                <li data-chapter="t-hostario"><a href="#hostario"><span>01 The room key</span><i></i><b></b></a></li>
+                <li data-chapter="t-water"><a href="#water-alert"><span>02 The water glass</span><i></i><b></b></a></li>
+                <li data-chapter="t-havannah"><a href="#havannah"><span>03 The game board</span><i></i><b></b></a></li>
+                <li data-chapter="t-intouch"><a href="#intouch"><span>04 The beacon</span><i></i><b></b></a></li>
+              </ol>
+              <dl class="r-sum">
+                <div><dt>Objects seen</dt><dd data-r="seen">—</dd></div>
+                <div><dt>Time in the drawer</dt><dd data-r="spent">—</dd></div>
+              </dl>
+              <p class="r-total"><span>Balance due</span><span>1 hello</span></p>
+              <p class="r-pay">Pay by email<a href="mailto:business@jadtaljabini.com">business@jadtaljabini.com</a></p>
+              <svg class="r-code" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <p class="r-thanks">Thank you · Grazie</p>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="foot">
         <p>© 2026 Jad Taljabini · Milan</p>
         <a href="https://www.linkedin.com/in/jad-taljabini/" target="_blank" rel="noreferrer">LinkedIn</a>
@@ -170,5 +205,6 @@
 
   <script src="assets/main.js?v=1" defer></script>
   <script src="assets/hosting-arrival.js?v=3" defer></script>
+  <script src="assets/receipt.js?v=1" defer></script>
 </body>
 </html>
