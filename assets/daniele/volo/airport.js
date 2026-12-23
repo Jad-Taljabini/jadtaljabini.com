@@ -297,7 +297,7 @@ function flock(root) {
   });
 }
 
-function barcelona(t,bank,press,cast,camera) {
+function barcelona(t,bank,press,cast,camera,acting) {
   const {dan,bag,plane,birds}=cast;
   birds.forEach(fly=>fly(t));
   const stop=ease(t,2.18,3.126);
@@ -313,10 +313,11 @@ function barcelona(t,bank,press,cast,camera) {
   const hand=[-.209-.205*windup+.116*launch,1.089+.053*sin(t*4)+.357*windup+.186*launch,.326-.285*windup+.169*launch];
   const wave=Math.max(hello,tap);
   const grip=[.389+.058*wave,1.048+.414*wave,.049-.316*(1-stop)+.232*wave,-.131,-1.132,-.49+wave*(sin(t*12)*.389+.114)];
-  dan.act(t,{...gate,lean:.058+.148*launch-.181*windup,turn:-1.028*look-.186*windup+.155*shoot+.402*bank,
+  const own={...gate,lean:.058+.148*launch-.181*windup,turn:-1.028*look-.186*windup+.155*shoot+.402*bank,
     nod:-.362*look-.114*launch+.091*wave+.061*sin(t*3),tilt:-.098*stop-.139*tap+.066*sin(t*2.7),
     hands:[hand,grip],wave:wave>.189?1:0,smile:.582+.417*stop,open:.23+.163*stop+.27*tap,
-    surprise:look+.73*windup,gaze:.779*bank-.639*look+.39*shoot});
+    surprise:look+.73*windup,gaze:.779*bank-.639*look+.39*shoot};
+  dan.act(t,acting?.pose?.(own)??own);
   bag.position.set(.39,.012,-.713*(1-stop)+.058);
   bag.rotation.set(.401*(1-stop),-.063,.012*sin(t*14)*(1-stop));
   plane.position.set(hand[0]+.021+.211*shoot+.16*sin(shoot*pi),hand[1]+.042+.321*sin(pi*shoot)+.133*shoot,hand[2]+2.7*shoot);
@@ -355,7 +356,10 @@ export function stage(scene,eye,plane,sun,rim,sky) {
     eye.lookAt(x,y,z);
     eye.rotateZ(tilt);
   };
-  return (name,t,bank,press)=>{
+  // When he gets out of the film the suitcase stays in the square, and so does its shadow.
+  const body=dan.root.children.filter(part=>![cast.pass,cast.bag,cast.plane].includes(part));
+  let gone=false;
+  return (name,t,bank,press,acting)=>{
     const inAir=name==='cielo'||name==='costa', onStrip=name==='decollo'||name==='atterraggio';
     terminal.visible=name==='malpensa';
     stair.visible=name==='imbarco';
@@ -393,7 +397,21 @@ export function stage(scene,eye,plane,sun,rim,sky) {
       inCabin(t,bank,press,cast,camera);
       focus=vec(0,1.12,0);
     }
-    if(square.visible) focus=barcelona(t,bank,press,cast,camera);
+    if(square.visible) focus=barcelona(t,bank,press,cast,camera,acting);
+    if(gone!==!!(square.visible&&acting?.away)) {
+      gone=!gone;
+      for(const part of body) part.visible=!gone;
+    }
+    if(gone) soles.visible=false;
+    if(square.visible&&acting&&!acting.away) {
+      // Where his feet and his head are on the screen, from 0 to 1, for whoever takes his place.
+      eye.updateProjectionMatrix();
+      eye.updateMatrixWorld();
+      dan.root.updateWorldMatrix(true,false);
+      acting.marks=[0,1.8].map(y=>vec(0,y,0).applyMatrix4(dan.root.matrixWorld).project(eye)).map(({x,y})=>({x:(1+x)/2,y:(1-y)/2}));
+      const view=eye.position.clone().sub(dan.root.position);
+      acting.yaw=dan.root.rotation.y-Math.atan2(view.x,view.z);
+    }
     if(shadows) {
       const r=stair.visible?3.6:2.34;
       Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:.5,far:23});

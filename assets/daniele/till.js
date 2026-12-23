@@ -29,6 +29,7 @@ export const till = () => {
       time: hour.format(now),
       prints: visit.prints ? '1, boh' : '0',
       swims: visit.swims ? `${visit.swims}, ${visit.swims > 1 ? 'record' : 'in'} ${decimal(visit.best, 1)} s` : '0, strano',
+      card: { red: 'rosso, giusto', yellow: 'giallo, generoso', again: 'si ripete' }[visit.card] || 'mai chiesta',
       startups: visit.startups ? String(visit.startups) : '0, per ora',
       rides: visit.rides ? `${visit.rides}, con orso` : '0, peccato',
       flights: visit.flights ? String(visit.flights) : '0, sicuro?',

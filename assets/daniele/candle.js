@@ -133,3 +133,50 @@ export const listen = async () => {
     },
   };
 };
+
+// The light the flames throw on the tablecloth, painted once. After that only its strength changes, which costs nothing:
+// as a style sheet with a mask, Safari had to paint the whole table again at every frame.
+const WARM = [[0, 255, 190, 110, 1], [.14, 236, 142, 62, .82], [.34, 188, 92, 34, .5], [.58, 110, 50, 20, .2], [.8, 110, 50, 20, 0]];
+const FADE = [[0, 1], [.22, .8], [.48, .3], [.76, 0]];
+export function createGlow(table) {
+  const canvas = document.createElement('canvas'), pen = canvas.getContext('2d'), linen = new Image();
+  if (!pen) return;
+  canvas.className = 'glow';
+  canvas.setAttribute('aria-hidden', 'true');
+  let width = 0, height = 0;
+  const paint = () => {
+    if (table.clientWidth === width && table.clientHeight === height) return;
+    [width, height] = [table.clientWidth, table.clientHeight];
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    canvas.style.width = '95vmax';
+    const x = width * .74, y = height * .46, reach = canvas.offsetWidth;
+    canvas.style.width = '';
+    [canvas.width, canvas.height] = [Math.round(width * ratio), Math.round(height * ratio)];
+    pen.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const cover = Math.max(width / linen.naturalWidth, height / linen.naturalHeight), w = linen.naturalWidth * cover, h = linen.naturalHeight * cover;
+    pen.drawImage(linen, (width - w) / 2, (height - h) / 2, w, h);
+    const warm = pen.createRadialGradient(x, y, 0, x, y, reach), fade = pen.createRadialGradient(x, y, 0, x, y, reach);
+    for (let index = 1; index < WARM.length; index++) {
+      const [from, ...a] = WARM[index - 1], [to, ...b] = WARM[index];
+      for (let step = 0; step <= 12; step++) {
+        const k = step / 12, alpha = a[3] + (b[3] - a[3]) * k, tint = [0, 1, 2].map(part => (alpha ? (a[part] * a[3] * (1 - k) + b[part] * b[3] * k) / alpha : b[part]).toFixed(2));
+        warm.addColorStop(from + (to - from) * k, `rgba(${tint}, ${alpha.toFixed(4)})`);
+      }
+    }
+    for (const [stop, alpha] of FADE) fade.addColorStop(stop, `rgba(0, 0, 0, ${alpha})`);
+    pen.globalCompositeOperation = 'multiply';
+    pen.fillStyle = warm;
+    pen.fillRect(0, 0, width, height);
+    pen.globalCompositeOperation = 'destination-in';
+    pen.fillStyle = fade;
+    pen.fillRect(0, 0, width, height);
+    pen.globalCompositeOperation = 'source-over';
+  };
+  linen.onload = () => {
+    table.prepend(canvas);
+    paint();
+    table.classList.add('is-glowing');
+    new ResizeObserver(paint).observe(table);
+  };
+  linen.src = '/assets/daniele/lino.webp';
+}

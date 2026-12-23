@@ -134,7 +134,7 @@ export function prepare() {
   const motion = !still.matches && !!window.WebGL2RenderingContext;
   const engine = motion ? import('./jet.js').catch(() => null) : null;
   const fx = motion ? load(film,'volo.m4a') : load(album,'volo-breve.m4a');
-  return { async play() {
+  return { async play(guest) {
     if (!await limit(styled, 5000)) return;
     const dialog = document.createElement('dialog');
     dialog.className = 'dn-film';
@@ -187,7 +187,7 @@ export function prepare() {
       const draw = (...args) => {
         try { if (!flat) jet?.draw(...args); } catch { fallback(); }
       };
-      await project(dialog, store, ready, sound, draw, () => flat, cleanup.signal);
+      await project(dialog, store, ready, sound, draw, () => flat, cleanup.signal, guest);
     } finally {
       done = true;
       cleanup.abort();
@@ -201,7 +201,7 @@ export function prepare() {
   } };
 }
 
-function project(dialog, images, ready, sound, draw, fallback, signal) {
+function project(dialog, images, ready, sound, draw, fallback, signal, guest) {
   const el = selector => $(selector, dialog);
   const frame = el('.dn-frame'), canvas = el('canvas'), intro = el('.dn-intro');
   const pause = el('.dn-pause'), cue = el('.dn-cue'), route = el('.dn-route');
@@ -211,7 +211,7 @@ function project(dialog, images, ready, sound, draw, fallback, signal) {
   const slider = el('.dn-route input');
   let flat = fallback(), duration = flat ? SHORT : END, shots = flat ? album : film;
   let t = FIRST, last, next, running = true, loaded = false, bank = 0, roll = 0, shot = '';
-  let width, height, portrait, moved = true, scrubbing = false, touched = -10;
+  let width, height, portrait, moved = true, scrubbing = false, touched = -10, acting = null;
   const resize = () => {
     width = frame.clientWidth;
     height = frame.clientHeight;
@@ -335,7 +335,7 @@ function project(dialog, images, ready, sound, draw, fallback, signal) {
       light.style.opacity = 0;
       return;
     }
-    draw(id, local, span, bank, part(t-touched,0,id==='malpensa'?.69:1.04));
+    draw(id, local, span, bank, part(t-touched,0,id==='malpensa'?.69:1.04), acting);
     let glow = 0;
     if (id === 'malpensa') {
       compose(image, 1.21, .433+.153*p, .523);
@@ -388,6 +388,13 @@ function project(dialog, images, ready, sound, draw, fallback, signal) {
     dialog.oncancel = e => { e.preventDefault(); finish(); };
     el('.dn-exit').onclick = el('.dn-actions button').onclick = () => finish();
     let finished = false, rendered, settle = 0;
+    const land = () => {
+      end.hidden = false;
+      pause.hidden = route.hidden = cue.hidden = true;
+      const link = el('.dn-actions a'), photo = images.get('fila-12')?.image;
+      if (photo?.naturalWidth) postcard(link, photo, signal);
+      else link.hidden = true;
+    };
     const tick = now => {
       const delta = last ? (now - last) / 1000 : 0;
       last = now;
@@ -396,7 +403,8 @@ function project(dialog, images, ready, sound, draw, fallback, signal) {
       // Finish the wave behind the postcard buttons, then let the renderer go idle.
       if (finished && !flat && !document.hidden) {
         settle += Math.min(.8,delta);
-        t = duration + Math.min(Math.floor(settle*24)/24, 5);
+        if (!acting) t = duration + Math.min(Math.floor(settle*24)/24, 5);
+        else if (!acting.away) t = duration + settle;
       }
       if (!loaded) t = Math.min(t,-.45);
       if (!hold()) bank = mix(bank,roll,1-Math.exp(-7*delta));
@@ -408,13 +416,14 @@ function project(dialog, images, ready, sound, draw, fallback, signal) {
       }
       if (t >= duration && !finished) {
         finished = true;
-        end.hidden = false;
-        pause.hidden = route.hidden = cue.hidden = true;
-        const link = el('.dn-actions a'), photo = images.get('fila-12')?.image;
-        if (photo?.naturalWidth) postcard(link, photo, signal);
-        else link.hidden = true;
+        const runaway = !flat && guest?.();
+        if (runaway) {
+          // He gets out by himself, then the card appears over an empty square.
+          acting = {};
+          runaway.escape({ dialog, acting, end: duration, land, seek: value => { t = value; moved = true; } }).then(() => { acting.still = true; });
+        } else land();
       }
-      if (!finished || (!flat && settle<5)) next = requestAnimationFrame(tick);
+      if (!finished || (!flat && (acting ? !acting.still : settle<5))) next = requestAnimationFrame(tick);
     };
     next = requestAnimationFrame(tick);
   });

@@ -1,7 +1,7 @@
 // One small scene per letter (the sea has its own file).
-import { createCandles, listen } from './candle.js';
+import { createCandles, createGlow, listen } from './candle.js';
 import { createPace } from './gl.js';
-import { $, $$, animate, clamp, count, still, visit, wait } from './kit.js';
+import { $, $$, animate, clamp, count, guest, once, still, visit, wait } from './kit.js';
 import * as sound from './music.js';
 
 // Same numbers at every visit
@@ -94,6 +94,9 @@ export const tickets = () => {
   // Only España has a flight. Start getting the scenery while he tears the first two tickets.
   let flight, boarding = false;
   const prepare = () => flight ??= import('./volo/flight.js').then(module => module.prepare()).catch(() => null);
+  // One passenger will not stay in the film
+  let runaway = null;
+  const recruit = () => { if (!still.matches) import('./fuga/fuga.js').then(module => module.createRunaway()).then(made => { runaway = made; }).catch(() => {}); };
   const flyAgain = document.createElement('button');
   flyAgain.type = 'button';
   flyAgain.className = 'plain';
@@ -103,8 +106,13 @@ export const tickets = () => {
     boarding = true;
     try {
       const film = await prepare();
-      if (film) await film.play();
-      else flight = null;
+      if (film) {
+        const before = runaway;
+        before?.board();
+        setTimeout(() => runaway?.warm(), 2100); // behind the title, where nobody notices the pause
+        await film.play(() => runaway);
+        runaway?.free();
+      } else flight = null;
     } finally {
       if (!flyAgain.isConnected) tally.parentElement.after(flyAgain);
       boarding = false;
@@ -147,7 +155,7 @@ export const tickets = () => {
     arrange();
     visit.flights += 1;
     tally.textContent = count(visit.flights);
-    if (visit.flights === 1) prepare();
+    if (visit.flights === 1) { prepare(); recruit(); }
     if (visit.flights === 3) embark();
   };
   arrange();
@@ -255,6 +263,7 @@ export const candles = () => {
   const scene = createCandles(view, $('img', cake));
   const pace = createPace(1.5);
   chapter.classList.toggle('is-lit-by-hand', !scene);
+  once(chapter, () => createGlow(chapter), '80% 0px');
   const alive = [1, 1], gone = [-1, -1];
   let here = false, waited = 0, state = 'burning', times = 0, wind = 0, push = 0, effort = 0, microphone = null;
 
@@ -313,9 +322,9 @@ export const candles = () => {
     if (effort > .5) { push = 1; puffed(); }
     push = Math.max(0, push - passed * 1.5);
     const gust = Math.max(level, push);
-    wind += ((gust > .02 ? gust * (1.1 + Math.sin(now * 31) * .16 + Math.sin(now * 19) * .12) : Math.sin(now * .7) * .035) - wind) * (1 - Math.exp(-passed * (gust > .02 ? 14 : 5)));
+    wind += ((gust > .02 ? gust * (1.1 + Math.sin(now * 31) * .16 + Math.sin(now * 19) * .12) : guest.breath || Math.sin(now * .7) * .035) - wind) * (1 - Math.exp(-passed * (gust > .02 || guest.breath ? 14 : 5)));
     alive.forEach((value, index) => {
-      const wanted = state === 'out' ? 0 : 1 - level * .35;
+      const wanted = state === 'out' ? 0 : 1 - level * .35 - Math.abs(guest.breath) * .3;
       if (state === 'out' && value < .06 && gone[index] < 0) gone[index] = 0;
       if (gone[index] >= 0) gone[index] += passed;
       alive[index] = clamp(value + (wanted - value) * (1 - Math.exp(-passed * (state === 'out' ? 16 - index * 7 : 5))));

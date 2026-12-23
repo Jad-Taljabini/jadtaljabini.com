@@ -182,11 +182,12 @@ em { font-style: italic; }
   .lost { width: 104px; font-size: 1.1rem; } .lost:nth-of-type(odd) { left: 6px !important; } .lost:nth-of-type(even) { left: auto !important; right: 6px; }
 }
 
-/* A: the beach, seen from above */
+/* A: the beach, seen from above. The sea reaches the bottom of the screen also when a phone hides its bar, and goes on behind it on iPhones */
+.beach { --screen: 100vh; } @supports (-webkit-touch-callout: none) { .beach { --screen: calc(100vh + 70px); } }
 .beach { --fg: var(--ink); --on-fg: var(--cream); position: relative; z-index: 4; margin-top: -150px; overflow: clip; }
-.sea { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100svh; }
+.sea { position: sticky; top: 0; display: block; width: 100%; height: var(--screen); }
 .shore, .offshore { position: relative; }
-.shore { min-height: calc(112vh + 100px); min-height: calc(112svh + 100px); margin-top: -100vh; margin-top: -100svh; padding-top: calc(clamp(100px, 17svh, 180px) + 90px); --soft: #54431c; }
+.shore { min-height: calc(112vh + 100px); min-height: calc(112svh + 100px); margin-top: calc(var(--screen) * -1); padding-top: calc(clamp(100px, 17svh, 180px) + 90px); --soft: #54431c; }
 .shore .note, .shore .desc { max-width: 25em; }
 .sand { position: absolute; left: 0; right: 0; bottom: 21svh; display: grid; justify-items: center; gap: 4px; padding-inline: var(--gutter); text-align: center; font: italic 400 clamp(1.45rem, 4.4vw, 1.9rem)/1.1 var(--serif); color: transparent; }
 .sand strong { font: 400 clamp(2.9rem, 12vw, 6.6rem)/.95 var(--serif); letter-spacing: -.045em; }
@@ -236,6 +237,9 @@ em { font-style: italic; }
 .is-off .canoe.second { animation: rocking .8s ease-in-out 3 alternate, bob 7s 2.4s ease-in-out infinite alternate; }
 @keyframes rocking { from { translate: 4px 3px; rotate: -8deg; } to { translate: -3px -4px; rotate: 1deg; } }
 .is-off .try { pointer-events: none; opacity: 0; }
+/* What the referee left behind */
+.var-again { --fg: #f3fbfa; margin-top: 18px; color: var(--fg); } .var-again[hidden] { display: none; }
+[data-card="red"] .towel::after, [data-card="yellow"] .towel::after { content: ""; position: absolute; left: -26%; top: 90%; width: calc(.3 * var(--m)); aspect-ratio: 74 / 105; border-radius: 3px; rotate: -24deg; background: #ff3b30; box-shadow: 2px 3px 5px rgb(96 62 18 / .5); } [data-card="yellow"] .towel::after { background: #ffd21a; }
 /* Bare feet, in a hurry */
 .footprint { position: absolute; width: calc(.105 * var(--m)); height: calc(.27 * var(--m)); margin: calc(-.135 * var(--m)) 0 0 calc(-.05 * var(--m)); border-radius: 50% 50% 46% 46% / 38% 38% 62% 62%; background: rgb(120 82 32 / .3); box-shadow: inset 2px 2px 3px rgb(86 54 14 / .6), 1px 1px 1px rgb(255 243 212 / .6); animation: filled 16s linear forwards; }
 @keyframes filled { 70% { opacity: .8; } 100% { opacity: 0; } }
@@ -391,7 +395,7 @@ em { font-style: italic; }
 .b-laurel > .wrap { position: relative; }
 .laid { position: relative; justify-self: center; width: min(450px, 100%); }
 .wreath { position: absolute; left: -33%; bottom: -17%; width: 142%; aspect-ratio: 1100 / 1139; background: url("/assets/daniele/alloro.webp") center / contain no-repeat; rotate: -14deg; }
-.confetti { position: absolute; left: -38%; top: -19%; width: 176%; aspect-ratio: 1100 / 1336; background: url("/assets/daniele/coriandoli.webp") center / contain no-repeat; filter: brightness(calc(.12 + .74 * var(--flame, 1))) sepia(.35) saturate(1.2); }
+.confetti { position: absolute; left: -38%; top: -19%; width: 176%; aspect-ratio: 1100 / 1336; background: url("/assets/daniele/coriandoli.webp") center / contain no-repeat; filter: brightness(calc(.12 + .74 * var(--flame, 1))) sepia(.35) saturate(1.2); will-change: filter; }
 .b-laurel { --bg: #a9b48f; --fg: #18200f; --soft: #35412a; --on-fg: #eef2e3; --cap: #b7300f; --accent: #a02a0c; }
 .photo { width: 100%; padding-bottom: 12px; }
 .photo:hover img, .photo img { filter: none; }
@@ -412,9 +416,12 @@ em { font-style: italic; }
 .b-candles { --bg: #1d120b; --fg: #fdeed8; --soft: #d2ab82; --on-fg: #2b1608; --cap: #ff8b4a; --accent: #ffb27a; padding-bottom: clamp(150px, 26svh, 260px); }
 .b-candles::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#6b4a30, #6b4a30), url("/assets/daniele/lino.webp") center / cover; background-blend-mode: multiply; opacity: .42; }
 .b-candles::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle 95vmax at var(--fx, 74%) var(--fy, 46%), rgb(255 190 110), rgb(236 142 62 / .82) 14%, rgb(188 92 34 / .5) 34%, rgb(110 50 20 / .2) 58%, transparent 80%), url("/assets/daniele/lino.webp") center / cover; background-blend-mode: multiply; mask: radial-gradient(circle 95vmax at var(--fx, 74%) var(--fy, 46%), #000, rgb(0 0 0 / .8) 22%, rgb(0 0 0 / .3) 48%, transparent 76%); opacity: var(--flame, 1); }
+/* The same light painted once, see createGlow */
+.b-candles.is-glowing::after { content: none; }
 .b-candles > * { position: relative; z-index: 1; }
+.b-candles > .glow { position: absolute; z-index: 0; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: var(--flame, 1); will-change: opacity; }
 .b-candles .photo { rotate: -2deg; background: #241710; }
-.b-candles .photo::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: linear-gradient(160deg, #f3d3a4, #fbe3bd 45%, #d9a76a); opacity: var(--flame, 1); }
+.b-candles .photo::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: linear-gradient(160deg, #f3d3a4, #fbe3bd 45%, #d9a76a); opacity: var(--flame, 1); will-change: opacity; }
 /* A hair larger than its window: the rounded clip smooths the tilted edge */
 .photo-view.cake { overflow: hidden; border-radius: 1.5px; }
 .candlelight { position: absolute; left: -1px; top: -1px; width: calc(100% + 2px); height: calc(100% + 2px); max-width: none; }
@@ -494,6 +501,11 @@ em { font-style: italic; }
 .r-total span { white-space: nowrap; }
 @media (max-width: 400px) { .r-total:has(+ .r-go:not([hidden])) { font-size: calc(7.6vw - 13px); letter-spacing: 0; } }
 .r-thanks b { font-size: 1.04rem; letter-spacing: .1em; }
+@media (min-width: 700px) and (max-height: 900px) { /* low windows: everything fits, down to the name under the bar code */
+  .till-band { padding-top: clamp(60px, 11.4svh, 150px); }
+  .till-band .receipt > :is(.r-row, .r-items, .r-sum, .r-total) { margin-top: 9px; padding-top: 9px; }
+  .till-band .r-code { height: 38px; margin-top: 12px; }
+}
 
 @media (min-width: 760px) and (min-aspect-ratio: 1/1) {
   .finale .step-side { width: 50%; min-height: 100svh; margin-left: 50%; padding: 80px var(--gutter) 24px 0; justify-content: center; }

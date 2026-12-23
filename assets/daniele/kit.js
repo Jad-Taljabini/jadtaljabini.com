@@ -11,7 +11,10 @@ export const count = number => number.toLocaleString('it-IT', { useGrouping: 'al
 export const decimal = (number, digits = 2) => number.toLocaleString('it-IT', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
 // What happened during the visit, for the receipt. It lives in this variable and nowhere else.
-export const visit = { prints: 0, swims: 0, best: Infinity, startups: 0, rides: 0, flights: 0, smiles: 0, together: 0 };
+export const visit = { prints: 0, swims: 0, best: Infinity, startups: 0, rides: 0, flights: 0, smiles: 0, together: 0, card: '' };
+
+// Somebody small who may be on the page, and may be blowing on the candles
+export const guest = { breath: 0 };
 
 // One animation loop for the whole page. A scene gets frames only while its element is near the screen.
 const scenes = new Set();

@@ -1,0 +1,24 @@
+/* He stands on the page, not in it: nothing moves to make room for him, and only his own body can be touched. */
+.fuga { position: absolute; z-index: 61; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.fuga.is-fixed, .fuga.is-stage { position: fixed; }
+.fuga.is-stage { z-index: 5; inset: 0; }
+.fuga.is-away { visibility: hidden; }
+.fuga canvas { display: block; max-width: none; }
+.fuga i { position: absolute; left: 0; top: 0; pointer-events: auto; touch-action: none; cursor: grab; border-radius: 40px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.fuga.is-stage i, .fuga.is-away i, dialog .fuga i { display: none; }
+.has-hands-full, .has-hands-full * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
+.fuga-note { position: absolute; left: 0; top: 0; width: max-content; padding: 8px 13px; border-radius: 999px; background: #14171a; color: #f3eee2; font: 500 .74rem/1.2 var(--mono); opacity: 0; transition: opacity .35s; }
+.fuga-note.is-on { opacity: 1; }
+.fuga-note[hidden] { display: none; }
+.fuga-note.is-light { background: #f3eee2; color: #14171a; }
+.fuga-drop { position: absolute; z-index: 62; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #bfeef0 60%, #7fd0d6); pointer-events: none; }
+
+/* ---------- In the film: the buttons he uses to get out ---------- */
+.dn-escape .dn-cue { visibility: hidden; }
+.dn-escape .dn-top { z-index: 3; }
+.dn-escape .dn-tools { transform-origin: 12% 50%; }
+.dn-eyed { animation: dn-eyed .42s ease-in-out 3; }
+@keyframes dn-eyed { 50% { background: #ffffff33; box-shadow: 0 0 0 7px #ffc35855; } }
+/* Without him it goes back to being a picture */
+.dn-escape .dn-frame { transition: transform .9s cubic-bezier(.2, .8, .2, 1), border-radius .9s, box-shadow .9s; }
+.dn-out .dn-frame { transform: scale(.9); border-radius: 28px; box-shadow: 0 40px 90px -20px #000, 0 0 0 1px #ffffff26; }

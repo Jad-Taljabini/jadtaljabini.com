@@ -1,5 +1,5 @@
 // A come Agosto: the sea seen from above, the countdown the waves keep erasing, and the fastest swim of the year.
-import { $, $$, animate, clamp, count, decimal, jump, mix, once, part, smooth, still, visit, wait } from './kit.js';
+import { $, $$, animate, clamp, count, decimal, glide, jump, mix, once, part, smooth, still, visit, wait } from './kit.js';
 import * as sound from './music.js';
 import { createPace } from './gl.js';
 import { createWater } from './water.js';
@@ -127,6 +127,7 @@ export const beach = () => {
   let wet = 0, began = 0, washed = false, written = 1, left = 1;
   const PERIOD = 8.2;
   animate(scene, (now, passed) => {
+    if (scene.classList.contains('is-halted')) { sound.sea.set(.3, .1); return; } // the referee has stopped play
     const box = scene.getBoundingClientRect(), view = canvas.getBoundingClientRect();
     const waterline = shore.offsetHeight - 66;
     // The countdown is wiped while the reader watches, not before
@@ -174,8 +175,29 @@ export const beach = () => {
   const times = [5.4, 4.3, 3.4, 2.7, 2.2];
   let turn = 0, swimming = false;
 
+  // The VAR: fetched while the canoes meet, called when he comes out of the water. A repeat is not shown the whole film again
+  const again = $('[data-var]');
+  let booth = null, called = false;
+  const study = () => (booth ??= import('./var/replay.js').then(({ prepare }) => prepare()).catch(() => (booth = null)));
+  const review = async options => {
+    const room_ = await Promise.race([study(), wait(1500)]);
+    if (!room_) { study()?.then(ready => { again.hidden = !ready; }); return null; } // a slow line: he can still ask for it afterwards
+    called = true;
+    scene.classList.add('is-halted');
+    const card = await room_.play({ ...options, notes: { splash: sound.splash, step: sound.footstep }, ending: () => scene.classList.remove('is-halted') });
+    scene.classList.remove('is-halted');
+    if (card) visit.card = scene.dataset.card = card;
+    again.hidden = false;
+    return card;
+  };
+  // iPhones let a page talk only after it has said something, even in silence, inside a tap
+  let cleared = false;
+  const cough = () => { if (cleared || !window.speechSynthesis || !sound.audible()) return; cleared = true; const nothing = new SpeechSynthesisUtterance(' '); nothing.lang = 'it-IT'; nothing.volume = 0; speechSynthesis.speak(nothing); };
+  again.addEventListener('click', () => { if (!swimming) { cough(); review({}); } });
+
   once(regatta, async () => {
     scene.classList.add('is-met');
+    study();
     await wait(still.matches ? 0 : 2500);
     scene.classList.add('is-dared');
     sound.tick(1, .5);
@@ -194,6 +216,7 @@ export const beach = () => {
   button.addEventListener('click', async () => {
     if (swimming) return;
     swimming = true;
+    cough();
     const page = scene.getBoundingClientRect(), high = page.top + scrollY, metre = crews[0].boat.offsetWidth / 4.2;
     const seat = $('.jad', scene).getBoundingClientRect(), rest = towel.getBoundingClientRect();
     swimmer.style.transform = '';
@@ -207,15 +230,16 @@ export const beach = () => {
     sound.splash(1.1);
     water?.drop(from.x - page.width / 2, from.y - high, .5 * metre, -3);
     let mine = false; // the reader has taken the page back
-    const take = () => { mine = true; };
-    ['wheel', 'touchstart', 'keydown'].forEach(name => addEventListener(name, take, { passive: true, once: true }));
+    const take = () => { mine = true; }, hands = on => ['wheel', 'touchstart', 'keydown'].forEach(name => (on ? addEventListener : removeEventListener)(name, take, { passive: true }));
+    hands(true);
 
     const seconds = still.matches ? 0 : times[Math.min(turn, times.length - 1)] + Math.random() * .12;
-    const began = performance.now(), start = scrollY, waterline = high + shore.offsetHeight - 66;
+    let began = performance.now(), card = null;
+    const start = scrollY, waterline = high + shore.offsetHeight - 66;
     let strokes = 0, steps = 0, last = from.y;
     lap.hidden = false;
     await new Promise(done => {
-      const tick = now => {
+      const tick = async now => {
         const t = seconds ? clamp((now - began) / 1000 / seconds) : 1;
         const way = spurt(t);
         // First straight for the shore, then across the sand
@@ -236,7 +260,18 @@ export const beach = () => {
           }
           if (Math.abs(last - y) > .25 * metre) { last = y; water?.drop(x - page.width / 2 + (Math.random() - .5) * .3 * metre, y - high + 1.1 * metre, .16 * metre, 1.5); }
         } else {
-          if (swimmer.dataset.does !== 'runs') { swimmer.dataset.does = 'runs'; last = y; sound.splash(.9); }
+          if (swimmer.dataset.does !== 'runs') {
+            swimmer.dataset.does = 'runs'; last = y; sound.splash(.9);
+            if (!called || visit.card === 'again') {
+              const stopped = performance.now();
+              hands(false);
+              frame(runs, 0, 5, 2);
+              card = await review({ spot: { x, y: y - scrollY, metre }, short: called });
+              began += performance.now() - stopped;
+              hands(true);
+              if (card === 'again') return done();
+            }
+          }
           const gone = Math.abs(last - y) / metre; // metres on the sand
           frame(runs, Math.floor(gone / 1.9 * 10) % 10, 5, 2);
           if (Math.floor(gone / .95) !== steps) {
@@ -253,7 +288,16 @@ export const beach = () => {
       };
       requestAnimationFrame(tick);
     });
-    ['wheel', 'touchstart', 'keydown'].forEach(name => removeEventListener(name, take));
+    hands(false);
+    if (card === 'again') { // back in the canoe, to do it properly this time
+      lap.hidden = true;
+      turn += 1;
+      visit.swims += 1;
+      back();
+      swimming = false;
+      glide(regatta.getBoundingClientRect().top + scrollY - innerHeight * .12, 1.1);
+      return;
+    }
     const spent = still.matches ? times[Math.min(turn, times.length - 1)] : (performance.now() - began) / 1000;
     swimmer.dataset.does = 'lies';
     place(to.x, to.y, 9);
@@ -263,7 +307,7 @@ export const beach = () => {
     turn += 1;
     visit.swims += 1;
     visit.best = Math.min(visit.best, spent);
-    record.innerHTML = `${decimal(spent)} s<br>${turn > 1 ? 'nuovo record' : 'salvo'}`;
+    record.innerHTML = `${decimal(spent)} s<br>${{ red: 'espulso', yellow: 'ammonito' }[card] || (turn > 1 ? 'nuovo record' : 'salvo')}`;
     record.classList.add('is-on');
     spoken.textContent = `Invece di provarci, a riva a nuoto in ${decimal(spent, 1)} secondi.`;
     swimming = false;

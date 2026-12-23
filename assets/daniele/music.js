@@ -187,6 +187,8 @@ export const startTune = (notes, lead = .15) => {
 // ---------- Everything else ----------
 
 const when = play => (...values) => { if (running()) play(...values); };
+// For scenes that bring instruments of their own: same room, same volume
+export const bench = use => (running() ? use({ context, gain, filter, noise, tone, dry, wet, hiss }) : null);
 
 export const knock = when((strength = 1) => {
   tone({ from: 230, to: 100, length: .14, level: .75 * strength, room: .25 });

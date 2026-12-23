@@ -234,7 +234,7 @@ export function aeroplane(canvas) {
   const set = stage(scene, camera, body, sun, rim, sky);
   scene.fog = new T.FogExp2(0xfff0d9, .004);
   let width, height;
-  const draw = (name, time, duration, bank, press) => {
+  const draw = (name, time, duration, bank, press, acting) => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h || renderer.getContext().isContextLost()) return;
     if (width !== w || height !== h) {
@@ -244,7 +244,7 @@ export function aeroplane(canvas) {
       camera.aspect = w / h;
       scene.fog.density = .004 * Math.min(1, camera.aspect / 1.5);
     }
-    set(name,time,bank,press);
+    set(name,time,bank,press,acting);
     const t = part(time,0,duration);
     engine(time);
     const aspect = camera.aspect;
