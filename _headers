@@ -1,0 +1,5 @@
+# Unlisted page: search engines are asked to skip it, pictures included.
+/daniele-nicolia
+  X-Robots-Tag: noindex, nofollow, noimageindex
+/assets/daniele/*
+  X-Robots-Tag: noindex, noimageindex
