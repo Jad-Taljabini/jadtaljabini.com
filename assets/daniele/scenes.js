@@ -91,6 +91,26 @@ export const startup = () => {
 export const tickets = () => {
   const pile = $('.tickets');
   const tally = $('.tally b');
+  // Only España has a flight. Start getting the scenery while he tears the first two tickets.
+  let flight, boarding = false;
+  const prepare = () => flight ??= import('./volo/flight.js').then(module => module.prepare()).catch(() => null);
+  const flyAgain = document.createElement('button');
+  flyAgain.type = 'button';
+  flyAgain.className = 'plain';
+  flyAgain.textContent = 'Rivedi il volo';
+  const embark = async () => {
+    if (boarding) return;
+    boarding = true;
+    try {
+      const film = await prepare();
+      if (film) await film.play();
+      else flight = null;
+    } finally {
+      if (!flyAgain.isConnected) tally.parentElement.after(flyAgain);
+      boarding = false;
+    }
+  };
+  flyAgain.addEventListener('click', embark);
   const excuses = [
     'Il clima.', 'Il basket.', 'Halloween.', 'Capodanno.', 'Ho lasciato là il caricatore.', 'Devo restituire il caricatore.',
     'Studio lo spagnolo.', 'La siesta.', 'Era in offerta.', 'Passavo di lì.', 'Ho dimenticato di tornare.', 'Finite. Vado e basta.',
@@ -115,6 +135,7 @@ export const tickets = () => {
   const stack = [build(next++), build(next++), build(next++)];
   const arrange = () => stack.forEach((ticket, index) => { ticket.style.setProperty('--depth', index); ticket.setAttribute('aria-hidden', String(index > 0)); });
   const tear = () => {
+    if (boarding) return;
     const top = stack.shift();
     top.style.translate = '';
     top.style.zIndex = 2;
@@ -126,6 +147,8 @@ export const tickets = () => {
     arrange();
     visit.flights += 1;
     tally.textContent = count(visit.flights);
+    if (visit.flights === 1) prepare();
+    if (visit.flights === 3) embark();
   };
   arrange();
   $('[data-tear]').addEventListener('click', tear);
