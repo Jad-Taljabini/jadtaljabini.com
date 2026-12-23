@@ -94,6 +94,8 @@ export const createCandles = (canvas, image) => {
 
 // How hard someone is blowing, from 0 to 1. Nothing is recorded, nothing leaves the page.
 // Breath is plain noise, a voice is made of separate tones: only the first one counts.
+// A private Safari window scrambles what a page hears, and some values stop being numbers:
+// they count as silence, because one of them would put the candles out for good.
 export const listen = async () => {
   const session = navigator.audioSession, before = session?.type;
   if (session) session.type = 'play-and-record';
@@ -118,11 +120,11 @@ export const listen = async () => {
       // How far each band is from flat, in decibels: about -2.5 for noise, much less for a voice
       const flat = bands.reduce((sum, [from, to]) => {
         let logs = 0, power = 0;
-        for (let index = from; index < to; index++) { const decibels = Math.max(-140, spectrum[index]); logs += decibels; power += 10 ** (decibels / 10); }
+        for (let index = from; index < to; index++) { const decibels = spectrum[index] > -140 ? spectrum[index] : -140; logs += decibels; power += 10 ** (decibels / 10); }
         return sum + logs / (to - from) - 10 * Math.log10(power / (to - from));
       }, 0) / bands.length;
       plain += (clamp((flat + 6.2) / 2.2) - plain) * .3;
-      return clamp((loud - quiet * 1.7 - .007) / .05) * plain;
+      return clamp((loud - quiet * 1.7 - .007) / .05) * plain || 0;
     },
     stop() {
       stream.getTracks().forEach(track => track.stop());
